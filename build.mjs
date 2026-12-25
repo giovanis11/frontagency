@@ -1,10 +1,12 @@
 import { sections } from './sections.mjs'
 // Regenerate the static Greek and English pages with node build.mjs.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 mkdirSync('en', {recursive:true})
 
+const asset = file => file+'?v='+createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,12)
 const origin = 'https://digitalfront.gr'
 const email = 'info@frontagency.com'
 const phones = ['6948094394','6988702405','6981074739']
@@ -179,12 +181,12 @@ ${showMore?`<div id="additional">
   <meta property="og:locale" content="${t('el_GR','en_US')}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${prefix}favicon.svg">
-  <link rel="manifest" href="${prefix}site.webmanifest">
-  <link rel="stylesheet" href="${prefix}styles.css">
+  <link rel="manifest" href="${prefix}${asset('site.webmanifest')}">
+  <link rel="stylesheet" href="${prefix}${asset('styles.css')}">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
-  <script src="${prefix}script.js" defer></script>${path?'':`
-  <script src="${prefix}temple.js" defer></script>
-  <script src="${prefix}prism.js" defer></script>`}
+  <script src="${prefix}${asset('script.js')}" defer></script>${path?'':`
+  <script src="${prefix}${asset('temple.js')}" defer></script>
+  <script src="${prefix}${asset('prism.js')}" defer></script>`}
 </head>
 <body id="home">
   <a class="skip" href="#main">${t('Μετάβαση στο περιεχόμενο','Skip to content')}</a>
