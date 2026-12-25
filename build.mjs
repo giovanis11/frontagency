@@ -144,6 +144,7 @@ ${showMore?`<div id="additional">
       <a href="./#process">${how}</a>
       <a href="./#faq">${faqTitle}</a>
     </div>
+    <div class="signoff" aria-hidden="true">FRONT${mark}</div>
     <div class="bottom">${logo}<span>© 2026 Front · ${t('Αθήνα, Ελλάδα','Athens, Greece')}</span><a class="link" href="#home">${t('Κορυφή','Back to top')} ${down}</a></div>
   </div></footer>`
   function page(file,title,description,content,project) {
@@ -182,7 +183,8 @@ ${showMore?`<div id="additional">
   <link rel="manifest" href="${prefix}site.webmanifest">
   <link rel="stylesheet" href="${prefix}styles.css">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
-  <script src="${prefix}script.js" defer></script>
+  <script src="${prefix}script.js" defer></script>${path?'':`
+  <script src="${prefix}prism.js" defer></script>`}
 </head>
 <body id="home">
   <a class="skip" href="#main">${t('Μετάβαση στο περιεχόμενο','Skip to content')}</a>
@@ -209,16 +211,46 @@ ${showMore?`<div id="additional">
   }
 
   const intro = t('Με έδρα την Αθήνα, σχεδιάζουμε ιστοσελίδες, e-shop και εφαρμογές για επιχειρήσεις σε όλη την Ελλάδα.', 'From our studio in Athens, we build websites, online stores and custom applications for businesses across Greece.')
-  const art = `<div class="art"><img src="${prefix}assets/front.webp" alt="" width="1254" height="1254" fetchpriority="high"></div>`
+  const rotationHint = t('Σύρετε για περιστροφή','Drag to rotate')
+  const controls = [
+    ['layer',t('Στρώσεις','Layers'),'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'],
+    ['mesh',t('Πλέγμα','Mesh'),'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M3 17l9-5V2m0 10 9 5'],
+    ['reset',t('Επαναφορά','Reset'),'M4 10a8 8 0 1 1 1 7M4 4v6h6']
+  ]
+  const art = `<div class="prism">
+    <svg class="orbit" aria-hidden="true" viewBox="0 0 600 600" fill="none">
+      <g stroke="currentColor">
+        <circle cx="300" cy="300" r="278" opacity=".32"/>
+        <circle cx="300" cy="300" r="288" stroke-dasharray="1 9" opacity=".7" stroke-width="6"/>
+        <path d="M288 22h24m-12-12v24M288 578h24m-12-12v24M10 300h24m-12-12v24m544-12h24m-12-12v24"/>
+        <ellipse cx="300" cy="300" rx="353" ry="126" transform="rotate(-32 300 300)" opacity=".5"/>
+      </g>
+      <g class="flare"><path d="M510 42Q512 77 545 77Q512 79 510 112Q508 79 475 77Q508 77 510 42Z"/>
+      <path d="M44 409q2 21 22 22-20 1-22 22-2-21-22-22 20-1 22-22Z"/></g>
+    </svg>
+    <div class="stand">
+      <img class="static-f" src="${prefix}assets/front.webp" alt="" width="1254" height="1254">
+      <canvas tabindex="0" role="button" aria-label="${t('Σήμα Front 3D. Περιστροφή με τα βέλη, στρώσεις με Enter, επαναφορά με Home.','Front 3D mark. Rotate with arrows, toggle layers with Enter, reset with Home.')}"></canvas>
+    </div>
+    <div class="tools">
+      <span class="drag-hint">${icon('M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4')} ${rotationHint}</span>
+      ${controls.map(([key,label,path])=>`<button data-${key} ${key==='reset'?'':'aria-pressed="false"'} aria-label="${label}" title="${label}">${icon(path)}${key!=='reset'?label:''}</button>`).join('')}
+    </div>
+  </div>`
+  const burst = '<svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path d="M16 0v32M0 16h32M5 5l22 22M5 27 27 5" stroke="currentColor" stroke-width="5"/></svg>'
+  const ribbon = `<div class="ribbon" aria-hidden="true"><div>${['Web Design','Development','E-Commerce','UI / UX','SaaS','Automation'].map(x=>`<span>${x} ${burst}</span>`).join('')}</div></div>`
   page('index.html',t('Κατασκευή ιστοσελίδων από 400€','Business websites from €400'),intro,`
+    <div class="mast">
+    <canvas class="tide" aria-hidden="true"></canvas>
     <section class="wrap hero">
       <div>
-        <h1>${t('Κατασκευή<br>ιστοσελίδων','Business<br>websites')}<br><em>${offer}</em></h1>
+        <h1><span>${t('Κατασκευή','Business')}</span> <span>${t('ιστοσελίδων','websites')}</span> <em>${offer}</em></h1>
         <p>${intro}</p>
         <div class="ctas">${quote()}<a class="link" href="#cases">${t('Δείτε τα έργα μας','See our work')} ${down}</a></div>
       </div>
       ${art}
-    </section>
+    </section></div>
+    ${ribbon}
     ${portfolio}
     ${rates()}
     ${planner}

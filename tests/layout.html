@@ -57,6 +57,18 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
        await twoFrames()
        const {violations:found}=await w.axe.run(d,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})
        for (const v of found)violations.add(v.id+' '+v.nodes.slice(0,2).map(n=>n.target.join('/')).join('&'))
+       const model=d.querySelector('.prism.ready')
+       if(model) {
+         const canvas=model.querySelector('canvas')
+         if(canvas.width<200||canvas.height!==canvas.width)report(file,width,'incorrect 3D canvas size')
+         for(const btn of model.querySelectorAll('[data-layer],[data-mesh]')){
+           btn.click()
+           if(btn.getAttribute('aria-pressed')!=='true')report(file,width,'3D control inactive')
+         }
+         canvas.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))
+         model.querySelector('[data-reset]').click()
+         if(model.querySelector('[aria-pressed=true]'))report(file,width,'3D reset failed')
+       }
        const preview=d.querySelector('.screen')
        preview.click()
        const viewer=d.querySelector('.viewer')
@@ -144,6 +156,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
  details.textContent=errors.join('\n')
  const result=errors.length?'fail-'+errors.length+'-'+errors.join('|').slice(0,1800):'pass-'+count
  await fetch('/favicon.svg?front-axe='+encodeURIComponent(result),{cache:'no-store'})
- if(!errors.length && params.get('stay')!=='1')location.replace('/#cases')
+ if(!errors.length && params.get('stay')!=='1')location.replace('/')
 })()
 </script></body></html>

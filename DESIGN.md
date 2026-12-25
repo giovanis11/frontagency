@@ -1,22 +1,24 @@
 ---
 name: Front
 colors:
-  blue: "#2049f5"
+  blue: "#203eee"
+  cobalt: "#244cff"
+  sky: "#94b4ff"
   ink: "#101117"
   muted: "#555b69"
-  paper: "#f5f6fa"
+  paper: "#edf1ff"
   line: "#dce0ea"
   white: "#ffffff"
   field: "#21232c"
-  portfolio: "#0e1426"
-  planner: "#173dde"
+  portfolio: "#080c18"
+  planner: "#1b39e5"
 typography:
   display:
-    fontFamily: "Inter, Arial, sans-serif"
-    fontSize: "clamp(54px, 6.35vw, 96px)"
-    fontWeight: 650
-    lineHeight: 1.02
-    letterSpacing: "-0.04em"
+    fontFamily: "Noto Display, Impact, sans-serif"
+    fontSize: "min(7.9vw, 120px)"
+    fontWeight: 900
+    lineHeight: 0.91
+    letterSpacing: "-0.012em"
   body:
     fontFamily: "Inter, Arial, sans-serif"
     fontSize: "16px"
@@ -25,7 +27,7 @@ typography:
 rounded:
   field: "8px"
   preview: "18px"
-  action: "100px"
+  action: "4px"
 spacing:
   field: "12px"
   section: "clamp(62px, 7vw, 118px)"
@@ -66,7 +68,7 @@ Client screenshots carry the portfolio. The dark footer groups the contact detai
 
 ## Typography
 
-Inter uses local Greek and Latin files. Keep the starting price together on the final line.
+Noto Sans Display sets condensed uppercase headlines. Inter handles long text. Both are served locally with Greek and Latin subsets. Keep the starting price together on the final line.
 
 ## Layout
 
@@ -74,7 +76,7 @@ Center content up to 1320px. The hero splits 54% and 46%. The navigation collaps
 
 ## Elevation & Depth
 
-The mark follows the pointer on hover-capable devices with motion enabled. A soft shadow lifts each project screenshot above its tinted backdrop.
+Drag the WebGL mark to rotate it. Layers and mesh expose the geometry. The arrow keys rotate it, Enter separates the plates and Home resets it. Devices without WebGL use the static image. A soft shadow lifts each project screenshot above its tinted backdrop.
 
 ## Components
 
@@ -85,4 +87,5 @@ The Athens illustration in `assets/athens.webp` is original ImageGen artwork. We
 ## Do's and Don'ts
 
 - Check both languages at phone widths.
+- Use blues, navy and white throughout. Avoid green accents.
 - Avoid adding unconfirmed package prices.

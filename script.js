@@ -33,19 +33,6 @@ function syncLanguageLink() {
 syncLanguageLink()
 window.addEventListener('hashchange', syncLanguageLink)
 
-const art = document.querySelector('.art')
-if (art && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-  art.addEventListener('pointermove', event => {
-    const rect = art.getBoundingClientRect()
-    art.style.setProperty('--x', (0.5 - (event.clientY-rect.top)/rect.height)*14+'deg')
-    art.style.setProperty('--y', ((event.clientX-rect.left)/rect.width - 0.5)*16+'deg')
-  })
-  art.addEventListener('pointerleave', () => {
-    art.style.removeProperty('--x')
-    art.style.removeProperty('--y')
-  })
-}
-
 const gallery = document.querySelector('.showcase')
 if (gallery) {
   const items = [...gallery.querySelectorAll('.feature')]
@@ -198,3 +185,51 @@ form.addEventListener('submit', event => {
   fallback.hidden = false
   location.href = form.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
 })
+
+// A band of points follows the same diagonal as Front's logo.
+// Repaint on input only, leaving the page idle when nothing moves.
+const tide = document.querySelector('.tide')
+if (tide && window.CanvasRenderingContext2D) {
+  const ctx = tide.getContext('2d')
+  const ribbon = document.querySelector('.ribbon')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let pointer = 0, target = 0, frame = 0
+  function paint() {
+    frame = 0
+    const width = tide.clientWidth, height = tide.clientHeight
+    const ratio = Math.min(window.devicePixelRatio,1.5)
+    if (tide.width!==Math.round(width*ratio) || tide.height!==Math.round(height*ratio)) {
+      tide.width = Math.round(width*ratio)
+      tide.height = Math.round(height*ratio)
+      ctx.setTransform(ratio,0,0,ratio,0,0)
+    }
+    ctx.clearRect(0,0,width,height)
+    pointer += (target-pointer)*.12
+    ctx.fillStyle = '#739dff'
+    for (let row=0; row<26; row++) {
+      const t=row/25
+      for (let x=0; x<width; x+=12) {
+        const u=x/width
+        const base=height*(.98-.56*u)+t*height*.42
+        const y=base+height*.16*Math.sin(u*7.8+t*2+pointer*.35)
+        ctx.globalAlpha=(.04+.56*u*u)*(1-t*.76)
+        ctx.fillRect(x,y,1.65,1.65)
+      }
+    }
+    ctx.globalAlpha=1
+    if(Math.abs(target-pointer)>.002) schedule()
+  }
+  function schedule(){ if(!frame) frame=requestAnimationFrame(paint) }
+  paint()
+  new ResizeObserver(schedule).observe(tide)
+  tide.parentElement.addEventListener('pointermove', e=>{
+    if(!motion.matches && e.pointerType==='mouse') {
+      target = 2*e.clientX/tide.clientWidth-1
+      schedule()
+    }
+  })
+  window.addEventListener('scroll',()=>{
+    if(!motion.matches && window.scrollY<tide.clientHeight+250)
+      ribbon.style.setProperty('--spin',window.scrollY*.19+'deg')
+  },{passive:true})
+}
