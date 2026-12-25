@@ -28,7 +28,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
  try {
    const xml=new DOMParser().parseFromString(await (await fetch('/sitemap.xml',{cache:'no-store'})).text(),'application/xml')
    const pages=[...xml.querySelectorAll('loc')].map(e=>new URL(e.textContent.trim()).pathname)
-   if(pages.length<10)throw Error('Missing sitemap pages')
+   if(pages.length<8)throw Error('Missing homepage or project pages')
    for(const file of pages){
      render('Checking '+file+' · '+count+' layouts complete')
      await new Promise((ok,fail)=>{

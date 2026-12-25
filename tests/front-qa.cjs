@@ -16,7 +16,7 @@ const total = {assetsAndLinks:0,drafts:0,plans:0,gallery:0,viewers:0}
 const check = (scope,fn) => {
   try {fn()} catch (e) {failures.push(scope+': '+e.message+' ('+e.stack.split('\n').find(s=>s.includes('front-qa.cjs'))?.trim()+')')}
 }
-assert.ok(urls.length>=10,'Sitemap should include the five original pages in both languages')
+assert.ok(urls.length>=8,'Sitemap should include the Greek and English homepages and project pages')
 for(const url of urls) {
   assert.equal(url.origin,canonicalOrigin)
   const file=toFile(url), errors=[]
@@ -105,7 +105,7 @@ for(const {url,file,w,d,errors} of pages.values()){
       w.eval(code)
     }
   })
-  if(/(?:^|\/)(index|for-businesses)\.html$/.test(file))check(file+' gallery',()=>{
+  if(/(?:^|\/)index\.html$/.test(file))check(file+' gallery',()=>{
     const gallery=d.querySelector('.showcase')
     const items=[...gallery.querySelectorAll('.feature')],reel=gallery.querySelector('.reel')
     const selectors=[...reel.querySelectorAll('button')]
@@ -224,7 +224,7 @@ for(const {url,file,w,d,errors} of pages.values()){
     brief.value='   ';brief.dispatchEvent(new w.Event('input',{bubbles:true}));w.__draft=null;f.requestSubmit()
     assert(!w.__draft,'Whitespace-only project brief accepted')
   })
-  if(/(?:^|\/)(index|for-businesses)\.html$/.test(file))check(file+' scope',()=>{
+  if(/(?:^|\/)index\.html$/.test(file))check(file+' scope',()=>{
     const f=d.querySelector('#contact form'),controls=[...d.querySelectorAll('.choices button')]
     const plans=[...d.querySelectorAll('.plan')],fallback=f.querySelector('[role=status]')
     const {service,scope,company,deadline,phone,name,email,brief}=f.elements

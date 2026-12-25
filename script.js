@@ -205,7 +205,7 @@ if (tide && window.CanvasRenderingContext2D) {
     }
     ctx.clearRect(0,0,width,height)
     pointer += (target-pointer)*.12
-    ctx.fillStyle = '#739dff'
+    ctx.fillStyle = '#b3bac9'
     for (let row=0; row<26; row++) {
       const t=row/25
       for (let x=0; x<width; x+=12) {

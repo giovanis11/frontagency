@@ -69,7 +69,7 @@ for(const lang of ['el','en']){
     [t('Ανάπτυξη & έλεγχος','Development & testing'),t('Υλοποιούμε το σχέδιο, συνδέουμε τα εργαλεία σας και ελέγχουμε τις βασικές λειτουργίες σε κινητά και υπολογιστές.', 'We build the site, connect your tools and test key tasks on phones and computers.')],
     [t('Δημοσίευση & υποστήριξη','Launch & support'),t('Σας δείχνουμε πώς να διαχειρίζεστε τον ιστότοπο. Μετά τη δημοσίευση μπορούμε να αναλάβουμε τη συντήρηση και να αξιολογούμε μαζί τα στοιχεία επισκεψιμότητας.', 'We show you how to manage the site. Once it’s live, we can handle maintenance and review traffic data with you.')]
   ]
-  const {portfolio,casePage,studio,launch,process:workflow,planner,faq,price,how,faqTitle,athens} =
+  const {portfolio,casePage,studio,launch,process:workflow,performance,planner,faq,price,how,faqTitle} =
     sections({t,prefix,services,projects,arrow,icon,offer,quote,steps})
   const features = [
     t(['Σχεδιασμός για κινητά και υπολογιστές', 'Σελίδες υπηρεσιών και έργων', 'Βασικές ρυθμίσεις SEO', 'Φόρμες για αιτήματα προσφοράς'],
@@ -96,7 +96,6 @@ for(const lang of ['el','en']){
           <p>${description}</p>
           <ul role="list">${items.map(item=>`<li>${check}${item}</li>`).join('')}</ul>
           <div class="service-action">
-            <strong>${i?t('Κατόπιν προσφοράς','Custom quote'):offer}</strong>
             <a class="button" href="#request" data-service="${i}" aria-label="${actions[i]} · ${name}">${actions[i]} ${arrow}</a>
           </div>
         </div>
@@ -104,7 +103,7 @@ for(const lang of ['el','en']){
     }).join('')}</div>
     <div class="rates-foot">
       <p>${t('Οι λειτουργίες είναι ενδεικτικές. Η προσφορά ορίζει ποιες περιλαμβάνονται στο δικό σας έργο.', 'These are examples of available features. Your quote specifies which ones are included.')}</p>
-${showMore?'':`<a href="for-businesses.html#additional" class="link">${t('Περισσότερες υπηρεσίες','More services')} ${arrow}</a>`}
+${showMore?'':`<a href="#additional" class="link">${t('Περισσότερες υπηρεσίες','More services')} ${arrow}</a>`}
     </div>
 ${showMore?`<div id="additional">
       <h3>${t('Επιπλέον υπηρεσίες','Additional services')}</h3>
@@ -140,7 +139,7 @@ ${showMore?`<div id="additional">
       <a href="./#cases">${work}</a>
       <a href="./#services">${serviceLabel}</a>
       <a href="./#pricing">${price}</a>
-      <a href="for-businesses.html">${business}</a>
+      <a href="./#services">${business}</a>
       <a href="./#process">${how}</a>
       <a href="./#faq">${faqTitle}</a>
     </div>
@@ -184,6 +183,7 @@ ${showMore?`<div id="additional">
   <link rel="stylesheet" href="${prefix}styles.css">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <script src="${prefix}script.js" defer></script>${path?'':`
+  <script src="${prefix}temple.js" defer></script>
   <script src="${prefix}prism.js" defer></script>`}
 </head>
 <body id="home">
@@ -252,21 +252,16 @@ ${showMore?`<div id="additional">
     </section></div>
     ${ribbon}
     ${portfolio}
-    ${rates()}
+    ${rates(true)}
     ${planner}
     ${studio}
     ${workflow}
+    ${performance}
+    ${launch}
     ${faq}`)
 
-  const agency=t('Η Front είναι μια ψηφιακή εταιρεία με έδρα την Αθήνα. Σχεδιάζουμε ιστοσελίδες και συνδέουμε τις κρατήσεις, τις πωλήσεις και την επικοινωνία με τους πελάτες σας σε ένα σύστημα.', 'Front is a digital agency based in Athens. We build websites and connect your bookings, sales and customer communication in one system.')
-  page('for-businesses.html',business,agency,`
-    <section class="wrap hero business"><div><h1>${t('Ψηφιακές λύσεις για επιχειρήσεις','Digital services for businesses')}</h1><p>${agency}</p>${quote()}</div>${athens.replace('loading="lazy"','fetchpriority="high"')}</section>
-    ${workflow}
-    ${rates(true)}
-    ${planner}
-    ${launch}
-    ${portfolio}
-    ${faq}`)
+  // Keep old links working while the site now lives on one main page.
+  writeFileSync(folder+'for-businesses.html',`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=./index.html#services"><link rel="canonical" href="${origin}/${folder}"></head><body><p><a href="./index.html#services">${t('Συνέχεια στην αρχική σελίδα','Continue to the homepage')}</a></p><script>location.replace('./index.html#services')</script></body></html>`)
 
   projects.forEach((p,i)=>{
     const next=projects[(i+1)%projects.length]

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 620" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="light" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#acbfff" stop-opacity=".65"/>
+      <stop offset=".18" stop-color="#fff" stop-opacity=".24"/>
+      <stop offset=".44" stop-color="#eee" stop-opacity=".06"/>
+      <stop offset=".68" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".85" stop-color="#729bff" stop-opacity=".72"/>
+      <stop offset=".96" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".45"/>
+    </linearGradient>
+    <path id="line" d="M-50 150 C330 126 316 570 744 476 S1040 14 1500 90" stroke="url(#light)" vector-effect="non-scaling-stroke"/>
+    <g id="bundle">
+      <use xlink:href="#line"/>
+      <use xlink:href="#line" transform="translate(-2 6)"/>
+      <use xlink:href="#line" transform="translate(-4 12)"/>
+      <use xlink:href="#line" transform="translate(-6 18)"/>
+      <use xlink:href="#line" transform="translate(-8 24)"/>
+      <use xlink:href="#line" transform="translate(-10 30)"/>
+    </g>
+  </defs>
+  <g stroke-width=".85">
+    <use xlink:href="#bundle"/>
+    <use xlink:href="#bundle" transform="matrix(1 -.016 0 .99 -12 37)" opacity=".84"/>
+    <use xlink:href="#bundle" transform="matrix(1 -.031 0 .97 -21 76)" opacity=".69"/>
+    <use xlink:href="#bundle" transform="matrix(1 -.045 0 .94 -27 117)" opacity=".54"/>
+    <use xlink:href="#bundle" transform="matrix(1 -.058 0 .90 -30 160)" opacity=".4"/>
+    <use xlink:href="#bundle" transform="matrix(1 -.07 0 .85 -30 205)" opacity=".26"/>
+    <use xlink:href="#bundle" transform="matrix(1 -.081 0 .79 -27 252)" opacity=".12"/>
+  </g>
+</svg>

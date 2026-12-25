@@ -75,18 +75,39 @@ export function sections({t, prefix, services, projects, arrow, icon, offer, quo
     </article>${viewer}`
   }
 
-  const athens = `<img class="athens" src="${prefix}assets/athens.webp" loading="lazy" width="1200" height="900" alt="${t('Γυάλινη απεικόνιση του Παρθενώνα','Illustration of the Parthenon in blue glass')}">`
+  const athens = `<div class="temple"><div class="temple-stage"><img class="athens" src="${prefix}assets/athens.webp" loading="lazy" width="1200" height="900" alt="${t('Γυάλινη απεικόνιση του Παρθενώνα','Glass illustration of the Parthenon')}">
+    <button type="button" hidden aria-label="${t('Παρθενώνας 3D. Σύρετε ή πατήστε για διάλυση σε σωματίδια. Περιστροφή με τα βέλη.', '3D Parthenon. Swipe or press to scatter into particles. Rotate with arrow keys.')}"><canvas aria-hidden="true"></canvas></button>
+    </div><span hidden>${icon('M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4')} ${t('Σύρετε ή πατήστε τον Παρθενώνα','Swipe or tap the Parthenon')}</span></div>`
   const studio = `<section id="studio" class="studio wrap">
     ${athens}
     <div><h2>${t('Η Front στην Αθήνα','Front in Athens')}</h2>
       <p>${t('Η Front είναι ομάδα σχεδιασμού και ανάπτυξης με έδρα την Αθήνα. Δουλεύουμε με επιχειρήσεις σε όλη την Ελλάδα, από εταιρείες τουρισμού μέχρι καταστήματα και επαγγελματίες.', 'Front is a design and development team based in Athens. We work with businesses across Greece, from tour operators to shops and professional practices.')}</p>
       <p>${t('Πριν σχεδιάσουμε μια σελίδα, θέλουμε να δούμε πώς εξυπηρετείτε έναν πελάτη σήμερα. Για παράδειγμα, αν κάθε κράτηση ξεκινά με τις ίδιες ερωτήσεις στο τηλέφωνο, μπορούμε να συγκεντρώσουμε αυτές τις πληροφορίες από το πρώτο αίτημα.', 'Before designing a page, we look at how you handle a customer today. If every booking starts with the same questions on the phone, we can collect those details in the first enquiry.')}</p>
-      <a class="link" href="for-businesses.html">${t('Λύσεις για επιχειρήσεις','Business solutions')} ${arrow}</a>
+      <a class="link" href="#services">${t('Δείτε τις υπηρεσίες','Explore our services')} ${arrow}</a>
     </div>
   </section>`
   const process = `<section id="process" class="process"><div class="wrap"><h2>${how}</h2>
-    <ol>${steps.map(([name,text])=>`<li><h3>${name}</h3><p>${text}</p></li>`).join('')}</ol></div>
+    <p class="process-intro">${t('Από την πρώτη συζήτηση μέχρι την ημέρα που το site σας είναι live, ξέρετε τι γίνεται και ποιο είναι το επόμενο βήμα.', 'From our first conversation to launch day, you know what is happening and what comes next.')}</p>
+    <ol>${steps.map(([name,text],i)=>`<li class="step step-${i+1}">
+      <div class="step-visual" aria-hidden="true"><span class="step-index">0${i+1}</span><div class="step-object"><i></i><i></i><i></i></div></div>
+      <div class="step-copy"><span class="step-label">${t(`Βήμα 0${i+1}`,`Step 0${i+1}`)}</span><h3>${name}</h3><p>${text}</p></div>
+    </li>`).join('')}</ol>
+    <div class="process-foot"><span>${t('Σκίτσο. Κώδικας. Αποτέλεσμα.','Sketch. Code. Live.')}</span><a class="button" href="#request">${t('Ξεκινήστε μια συζήτηση','Start a conversation')} ${arrow}</a></div>
+  </div>
   </section>`
+
+  const performance = `<section id="quality" class="quality"><div class="wrap">
+    <div class="quality-head"><div><span class="eyebrow">${t('Ταχύτητα · κινητό · Google','Speed · mobile · Google')}</span>
+      <h2>${t('Ένα γρήγορο site, που λειτουργεί παντού.','A fast site that works everywhere.')}</h2></div>
+      <aside class="quality-note"><span class="note-mark">↗</span><strong>${t('Χρήσιμο να ξέρεις','Good to know')}</strong><p>${t('Η καλή τεχνική βάση βοηθά ανθρώπους και μηχανές αναζήτησης να χρησιμοποιούν το site. Δεν υπάρχει εγγυημένη θέση στη Google.', 'A solid technical foundation helps people and search engines use your site. No one can guarantee a Google ranking.')}</p></aside>
+    </div>
+    <div class="quality-grid">
+      <article><span class="quality-number">01</span><div class="quality-icon">${icon('M3 5h18v14H3zM8 21h8M12 19v2')}</div><h3>${t('Σχεδιασμός για κινητό','Made for mobile')}</h3><p>${t('Κουμπιά που πατιούνται εύκολα, κείμενο που διαβάζεται και περιεχόμενο που προσαρμόζεται σε κάθε οθόνη.', 'Comfortable tap targets, readable text and layouts that adapt to different screens.')}</p></article>
+      <article><span class="quality-number">02</span><div class="quality-icon">${icon('M13 2 4 14h7l-1 8 10-13h-7z')}</div><h3>${t('Ταχύτητα που μετράμε','Speed we measure')}</h3><p>${t('Βελτιστοποιούμε εικόνες και κώδικα και ελέγχουμε την απόδοση πριν από τη δημοσίευση.', 'We optimise images and code, then check performance before launch.')}</p></article>
+      <article><span class="quality-number">03</span><div class="quality-icon">${icon('M3 10h18M5 6h14M7 14h10M9 18h6')}</div><h3>${t('Βάσεις για Google','Google foundations')}</h3><p>${t('Καθαρή δομή σελίδων, χρήσιμοι τίτλοι, περιγραφές, sitemap και σωστή εμφάνιση σε κινητό.', 'Clear page structure, useful titles and descriptions, a sitemap and a mobile-friendly experience.')}</p></article>
+    </div>
+    <div class="quality-bar"><span>${t('Ελέγχουμε την εμπειρία από την πρώτη προβολή μέχρι την επικοινωνία.','We check the experience from the first screen through to the enquiry.')}</span><a class="link" href="#request">${t('Ρωτήστε μας για το site σας','Ask us about your site')} ${arrow}</a></div>
+  </div></section>`
 
   const checklist = [
     [t('Κινητό και ταχύτητα','Mobile experience and speed'), t('Ελέγχουμε αν διαβάζονται τα κείμενα, αν τα κουμπιά πατιούνται εύκολα και αν οι φωτογραφίες καθυστερούν την πρώτη προβολή.', 'We check text size, tap targets and whether large photographs slow down the first screen.')],
@@ -192,5 +213,5 @@ ${hosting?`<p class="hosting">+ ${euro(hosting)}${t('/έτος για φιλοξ
     <div><h2>${faqTitle}</h2><a class="link" href="#contact">${t('Ρωτήστε μας','Ask us a question')} ${arrow}</a></div>
     <div>${questions.map(([question,answer])=>`<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}</div>
   </section>`
-  return {portfolio,casePage,studio,launch,process,planner,faq,price,how,faqTitle,athens}
+  return {portfolio,casePage,studio,launch,process,performance,planner,faq,price,how,faqTitle,athens}
 }

@@ -51,23 +51,22 @@
       float arc = R.x - .55*R.y + .16*p.y;
       float edge = 1.0-smoothstep(.0,.105,abs(local.z));
       float band = .5+.5*sin(p.y*3.1-p.x*1.7+N.y*3.0+layer*.75);
-      vec3 ink = vec3(.008,.025,.32);
-      vec3 blue = vec3(.045,.23,1.);
-      vec3 sky = vec3(.14,.72,1.);
-      vec3 silver = vec3(.84,.98,1.);
-      vec3 color = mix(ink,blue,.2+.65*band);
-      color += sky*(.16+.42*band)*max(N.y,0.);
+      // Smoked glass with bright studio reflections and a blue rim light.
+      vec3 graphite = vec3(.026,.028,.032);
+      vec3 silver = vec3(.96,.975,1.);
+      vec3 rim = vec3(.17,.37,.92);
+      vec3 color = graphite + silver * (.28*band*band + .19*max(N.y,0.));
       color *= .73+.27*cos(local.z*26.);
-      color += blue * (.28 + .1*layer);
-      color += vec3(.12,.25,.34)*strip(stripe+.3,.07,.29);
-      color += sky*(.55*edge+.7*fresnel);
+      color += silver * (.036 + .022*layer);
+      color += silver*.28*strip(stripe+.3,.07,.29);
+      color += silver*(.42*edge+.66*fresnel);
       color += silver*strip(arc-.66,.048,.21)*(.18+.64*band);
-      color += vec3(.23,.41,.69)*strip(stripe-.64,.14,.12);
+      color += rim*.64*strip(stripe-.64,.14,.12);
       color += silver*(strip(stripe-.75,.022,.035)+strip(stripe+.85,.018,.036));
       color += silver*(strip(arc+1.02,.024,.065)+.7*strip(arc-.34,.008,.028));
-      color += vec3(.36,.6,1.)*strip(abs(local.z)-.079,.004,.014);
-      color += vec3(.44,.55,.72)*pow(1.-abs(N.z),5.);
-      color += vec3(.9,.98,.98)*pow(max(dot(R,normalize(vec3(.8,.3,.34))),0.),14.);
+      color += mix(silver,rim,.52)*strip(abs(local.z)-.079,.004,.014);
+      color += silver*.54*pow(1.-abs(N.z),5.);
+      color += silver*pow(max(dot(R,normalize(vec3(.8,.3,.34))),0.),14.);
       if (wire > .5) color = mix(vec3(.13,.5,1.),vec3(.87,.94,1.),clamp(.52+layer*.26+p.y*.22,0.,1.));
       gl_FragColor = vec4(color,1.);
     }`
