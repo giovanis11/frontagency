@@ -90,9 +90,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
          if(plan.hidden||d.querySelector('form').elements.service.selectedIndex!==j ||!d.querySelector('form').elements.scope.value) report(file,width,'planner sync')
          if(d.documentElement.scrollWidth>d.documentElement.clientWidth+1) report(file,width,'planner overflow')
          d.querySelector('.reset-scope').click()
-         const tab=all('.reel button')[j]
-         tab.click()
-         if(d.getElementById(tab.getAttribute('aria-controls')).hidden)report(file,width,'gallery')
+         const project=all('.showcase .feature')[j]
+         if(!project || project.hidden)report(file,width,'gallery')
        }
      }
      if (violations.size) report(file,0,[...violations].join(','))

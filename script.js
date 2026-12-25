@@ -33,52 +33,6 @@ function syncLanguageLink() {
 syncLanguageLink()
 window.addEventListener('hashchange', syncLanguageLink)
 
-const gallery = document.querySelector('.showcase')
-if (gallery) {
-  const items = [...gallery.querySelectorAll('.feature')]
-  const controls = gallery.querySelector('.controls')
-  const reel = gallery.querySelector('.reel')
-  const selectors = [...reel.querySelectorAll('button')]
-  let current = 0
-
-  function select(index) {
-    current = (index + items.length) % items.length
-    items.forEach((item, i) => {
-      item.hidden = current !== i
-      selectors[i].setAttribute('aria-pressed', String(current === i))
-    })
-    const counter = controls.querySelector('span')
-    counter.textContent = '0' + (current+1) + ' / 0' + items.length
-    const name = document.createElement('span')
-    name.className = 'sr-only'
-    name.textContent = ' ' + selectors[current].textContent
-    counter.append(name)
-  }
-  function showLinkedProject() {
-    const index = items.findIndex(item => '#' + item.id === location.hash)
-    if (index >= 0) select(index)
-  }
-  function choose(index) {
-    select(index)
-    history.replaceState(null, '', '#' + items[current].id)
-    syncLanguageLink()
-  }
-  controls.hidden = reel.hidden = false
-  controls.querySelectorAll('button').forEach((btn, i) => {
-    btn.addEventListener('click', () => choose(current + (i ? 1 : -1)))
-  })
-  selectors.forEach((btn, index) => btn.addEventListener('click', () => choose(index)))
-  reel.addEventListener('keydown', event => {
-    if (!['ArrowRight','ArrowLeft'].includes(event.key)) return
-    event.preventDefault()
-    choose(current + (event.key === 'ArrowRight' ? 1 : -1))
-    selectors[current].focus()
-  })
-  select(0)
-  showLinkedProject()
-  window.addEventListener('hashchange', showLinkedProject)
-}
-
 const viewer = document.querySelector('.viewer')
 if (viewer?.showModal) {
   const zoom = viewer.querySelector('.zoom')

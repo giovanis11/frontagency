@@ -107,40 +107,13 @@ for(const {url,file,w,d,errors} of pages.values()){
   })
   if(/(?:^|\/)index\.html$/.test(file))check(file+' gallery',()=>{
     const gallery=d.querySelector('.showcase')
-    const items=[...gallery.querySelectorAll('.feature')],reel=gallery.querySelector('.reel')
-    const selectors=[...reel.querySelectorAll('button')]
-    const [prev,next]=gallery.querySelectorAll('.controls button')
-    const link=d.querySelector('.language')
-    assert.equal(items.length,3);assert.equal(selectors.length,3)
-    assert(!reel.hidden&&!prev.parentElement.hidden)
-    function active(i,hashed=true) {
-      for(const [j,item] of items.entries()){
-        assert.equal(selectors[j].getAttribute('aria-controls'),item.id)
-        assert.equal(selectors[j].getAttribute('aria-pressed'),String(i===j))
-        assert.equal(item.hidden,i!==j,'Gallery slide '+j+' hidden state')
-      }
-      const counter=gallery.querySelector('.controls span').textContent
-      assert(counter.includes('0'+(i+1)+' / 03')&&counter.includes(items[i].querySelector('h3').textContent),'Counter mismatch '+counter)
-      if(hashed)assert.equal(w.location.hash,'#'+items[i].id)
-      assert.equal(link.hash,w.location.hash)
+    const items=[...gallery.querySelectorAll('.feature')]
+    assert.equal(items.length,3)
+    for(const item of items){
+      assert.equal(item.hidden,false,'Hidden project '+item.id)
+      assert(item.querySelector('.feature-links a[href$=".html"]'),'Missing case study')
       total.gallery++
     }
-    function hash(fragment){
-      w.history.replaceState(null,'',fragment);w.dispatchEvent(new w.HashChangeEvent('hashchange'))
-    }
-    active(2) // initially opened via a deep link before script evaluation
-    next.click();active(0);prev.click();active(2)
-    for(const [i,item] of items.entries()){
-      hash('#'+item.id);active(i)
-      assert(item.querySelector('.feature-links a[href$=".html"]'),'Missing case study')
-    }
-    hash('#cases')
-    selectors[1].click();active(1)
-    for(const [key,i] of [['ArrowRight',2],['ArrowRight',0],['ArrowLeft',2]]){
-      const e=new w.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true})
-      reel.dispatchEvent(e);active(i);assert.equal(d.activeElement,selectors[i]);assert(e.defaultPrevented)
-    }
-    hash('#pricing');selectors[0].click();active(0)
   })
   check(file+' image viewer',()=>{
     const viewer=d.querySelector('.viewer')
@@ -304,6 +277,6 @@ for(const {url,file,w,d,errors} of pages.values()){
   check(file+' JavaScript errors',()=>assert.deepEqual(errors,[]))
   w.close()
 }
-console.log(pages.size+' pages, '+total.assetsAndLinks+' local URL references, '+total.drafts+' email drafts, '+total.plans+' plan journeys, '+total.gallery+' gallery states, '+total.viewers+' project previews')
+console.log(pages.size+' pages, '+total.assetsAndLinks+' local URL references, '+total.drafts+' email drafts, '+total.plans+' plan journeys, '+total.gallery+' gallery entries, '+total.viewers+' project previews')
 if(failures.length){console.error(failures.join('\n'));process.exitCode=1}
 else console.log('PASS · English and Greek structure, metadata, assets, links, navigation, validation and mailto drafts')

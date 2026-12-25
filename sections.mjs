@@ -27,32 +27,31 @@ export function sections({t, prefix, services, projects, arrow, icon, offer, quo
     }
   ]
   const expand = icon('M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6')
-  const screen = (p,large=false) => `<a class="screen ${p.image}" data-zoom href="${prefix}assets/projects/${p.image}-project-main.jpg" aria-label="${p.domain.replace('www.','')} · ${t('Μεγέθυνση','Enlarge')} · ${p.name}">
-    <span class="window"><span class="toolbar"><i></i>${p.domain.replace('www.','')}</span>
-      <img src="${prefix}assets/projects/${p.image}.webp" width="1320" height="716" ${large?'fetchpriority="high"':'loading="lazy"'} alt="${t('Αρχική σελίδα','Homepage of')} ${p.name}">
-    </span><span class="expand">${expand}</span>
+  const screen = (p,large=false) => `<a class="screen" data-zoom href="${prefix}assets/projects/${p.image}-project-main.jpg" aria-label="${p.domain.replace('www.','')} · ${t('Μεγέθυνση','Enlarge')} · ${p.name}">
+    <img src="${prefix}assets/projects/${p.image}.webp" width="1320" height="716" ${large?'fetchpriority="high"':'loading="lazy"'} alt="${t('Αρχική σελίδα','Homepage of')} ${p.name}">
+    <span class="expand">${expand}</span>
   </a>`
   const viewer = `<dialog class="viewer" aria-label="${t('Προεπισκόπηση έργου','Project preview')}"><button class="zoom" aria-pressed="false">${t('Μεγέθυνση','Zoom')}</button><button class="close" aria-label="${t('Κλείσιμο','Close')}" autofocus>${icon('M5 5l14 14M5 19 19 5')}</button><div></div></dialog>`
   const portfolio = `<section class="showcase" id="cases" aria-labelledby="selected">
     <div class="wrap">
-      <div class="gallery-head">
-        <h2 id="selected">${t('Επιλεγμένα έργα','Selected work')}</h2>
-        <div class="controls" hidden>
-          <span aria-live="polite" aria-atomic="true"></span>
-          <button aria-label="${t('Προηγούμενο έργο','Previous project')}">${icon('M20 12H4m7-7-7 7 7 7')}</button>
-          <button aria-label="${t('Επόμενο έργο','Next project')}">${icon('M4 12h16m-7-7 7 7-7 7')}</button>
-        </div>
+      <div class="gallery-head"><h2 id="selected">${t('Επιλεγμένα έργα','Selected work')}</h2></div>
+      <div class="project-grid">
+        ${projects.map((p,i)=>`<article class="feature" id="work-${p.image}">
+          <div class="browser-bar">
+            <a class="address" href="https://${p.domain}/" target="_blank" rel="noopener noreferrer" aria-label="${seeSite} · ${p.domain}">
+              ${icon('M4 4h16v10H4zM4 17.5h16M4 21h10')}
+              <span>${icon('M6 10h12v10H6zM8 10V7a4 4 0 0 1 8 0v3')}${p.domain.replace('www.','')}</span>
+              ${arrow}
+            </a>
+          </div>
+          ${screen(p)}
+          <div class="feature-links">
+            <h3><a href="${p.slug}.html" aria-label="${study} · ${p.name}">${p.name} ${icon('M4 12h16m-7-7 7 7-7 7')}</a></h3>
+            <a class="live" href="https://${p.domain}/" target="_blank" rel="noopener noreferrer" aria-label="${seeSite} · ${p.name}">Live ${arrow}</a>
+            <p>${p.scope} · ${story[i].city} · ${p.year}</p>
+          </div>
+        </article>`).join('')}
       </div>
-      ${projects.map((p,i)=>`<article class="feature" id="work-${p.image}">
-        ${screen(p)}
-        <div class="feature-info">
-          <div class="location">${story[i].city} · ${p.year}</div>
-          <h3>${p.name}</h3>
-          <p>${story[i].lead}</p>
-          <div class="feature-links"><a class="button" href="${p.slug}.html">${study} ${arrow}</a>${live(p)}</div>
-        </div>
-      </article>`).join('')}
-      <div class="reel" hidden>${projects.map(p=>`<button aria-controls="work-${p.image}"><img width="80" height="44" loading="lazy" src="${prefix}assets/projects/${p.image}.webp" alt="">${p.name}</button>`).join('')}</div>
     </div>
   </section>${viewer}`
 
@@ -76,8 +75,14 @@ export function sections({t, prefix, services, projects, arrow, icon, offer, quo
   }
 
   const athens = `<div class="temple"><div class="temple-stage"><img class="athens" src="${prefix}assets/athens.webp" loading="lazy" width="1200" height="900" alt="${t('Γυάλινη απεικόνιση του Παρθενώνα','Glass illustration of the Parthenon')}">
-    <button type="button" hidden aria-label="${t('Παρθενώνας 3D. Σύρετε ή πατήστε για διάλυση σε σωματίδια. Περιστροφή με τα βέλη.', '3D Parthenon. Swipe or press to scatter into particles. Rotate with arrow keys.')}"><canvas aria-hidden="true"></canvas></button>
-    </div><span hidden>${icon('M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4')} ${t('Σύρετε ή πατήστε τον Παρθενώνα','Swipe or tap the Parthenon')}</span></div>`
+    <button type="button" hidden aria-label="${t('Σύρετε για περιστροφή ή πατήστε για σωματίδια. Περιστροφή και με τα βέλη.', 'Drag to rotate, tap to scatter particles, or rotate with the arrow keys.')}"><canvas aria-hidden="true"></canvas></button>
+    </div>
+    <div class="sculpture-controls" hidden>
+      <span class="sculpture-name" role="status"></span>
+      <button type="button" class="change-model">${icon('M20 10a8 8 0 0 0-14-3L3 10m0-6v6h6M4 14a8 8 0 0 0 14 3l3-3m0 6v-6h-6')} ${t('Αλλαγή','Change')}</button>
+    </div>
+    <span class="model-hint" hidden>${t('Σύρετε για περιστροφή ή πατήστε το γλυπτό','Drag to rotate or tap the sculpture')}</span>
+  </div>`
   const studio = `<section id="studio" class="studio wrap">
     ${athens}
     <div><h2>${t('Η Front στην Αθήνα','Front in Athens')}</h2>
