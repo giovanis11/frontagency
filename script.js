@@ -113,7 +113,7 @@ const plans = [...document.querySelectorAll('.plan')]
 const planButtons = [...document.querySelectorAll('.choices button')]
 const service = form.elements.service
 
-function selectService(index) {
+function selectService(index, packageName) {
   service.selectedIndex = index
   const plan = plans[index]
   if (plan) {
@@ -123,7 +123,7 @@ function selectService(index) {
     })
   }
   const selected = plan ? [...plan.querySelectorAll(':checked')].map(e=>e.value) : []
-  scope.value = selected.join(', ')
+  scope.value = packageName ? (isGreek ? 'Πακέτο ' : 'Package ') + packageName : selected.join(', ')
   scope.closest('.chosen').hidden = !scope.value
   fallback.hidden = true
 }
@@ -140,7 +140,7 @@ if (choices) {
 }
 
 document.querySelectorAll('[data-service]').forEach(link => {
-  link.addEventListener('click', () => selectService(Number(link.dataset.service)))
+  link.addEventListener('click', () => selectService(Number(link.dataset.service), link.dataset.package))
 })
 service.addEventListener('change', () => selectService(service.selectedIndex))
 form.querySelector('.reset-scope').addEventListener('click', () => {

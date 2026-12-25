@@ -108,12 +108,58 @@ export function sections({t, prefix, services, projects, arrow, icon, offer, quo
     ['E-shop',t('Το κόστος εξαρτάται από τον όγκο του καταλόγου και τη σύνδεση του καταστήματος με πληρωμές, μεταφορικές και αποθήκη.', 'Catalogue size, payment methods, shipping and inventory integrations determine the scope of a store.'),
       t(['Εισαγωγή προϊόντων','Πληρωμές','Μεταφορικές','Σύνδεση αποθήκης'],['Product import','Payments','Shipping','Inventory sync'])]
   ]
-  const planner = `<section class="planner" id="pricing">
-    <div class="wrap split">
-      <div><h2>${t('Πόσο θα κοστίσει το έργο σας;','What will your project cost?')}</h2>
-        <p>${t('Επιλέξτε το είδος του έργου και τις λειτουργίες που σας ενδιαφέρουν. Οι επιλογές σας θα μπουν στο αίτημα προσφοράς.', 'Choose your project type and the features you need. We’ll add your selections to your enquiry.')}</p>
-        <p>${t('Συζητάμε ξεχωριστά τα έξοδα για domain, φιλοξενία, άδειες εργαλείων και συντήρηση, ώστε να γνωρίζετε και το κόστος μετά τη δημοσίευση.', 'We discuss domain registration, hosting, software licences and maintenance separately so you can plan for running costs after launch.')}</p>
+  const packages = [
+    {
+      name:'Starter', service:0, cost:400,
+      tag:t('Πρώτο site','First website'),
+      chips:t(['Εταιρική παρουσία','Mobile design'],['Business site','Mobile design']),
+      summary:t('Για να σας βρίσκουν οι πελάτες και να ζητούν προσφορά.', 'For a business that needs a clear introduction and a way to receive enquiries.'),
+      list:t(['Σχεδιασμός με τα χρώματα και το λογότυπό σας','Παρουσίαση επιχείρησης και υπηρεσιών','Φόρμα επικοινωνίας και κλήση από κινητό','Τίτλοι και περιγραφές για αναζήτηση','Σύνδεση του site με το domain σας'],
+        ['Design based on your colours and logo','Company and service pages','Enquiry form and tap-to-call links','Page titles and search descriptions','Connection to your domain'])
+    },
+    {
+      name:'Growth', service:0, cost:null,
+      tag:t('Για ανάπτυξη','For growth'),
+      chips:t(['Portfolio','Δύο γλώσσες'],['Portfolio','Two languages']),
+      summary:t('Για επιχειρήσεις που θέλουν να δείξουν περισσότερα έργα και να φτάσουν σε νέο κοινό.', 'For businesses ready to showcase their work and reach a wider audience.'),
+      list:t(['Όσα περιλαμβάνει το Starter','Ξεχωριστή σελίδα για κάθε υπηρεσία','Συλλογή έργων με αναλυτική παρουσίαση','Πλοήγηση στα ελληνικά και αγγλικά','Σύνδεση με εργαλεία ανάλυσης επισκεψιμότητας'],
+        ['Everything in Starter','Dedicated page for each service','Project gallery with individual case studies','Greek and English navigation','Traffic analytics integration'])
+    },
+    {
+      name:'E-shop', service:2, cost:null,
+      tag:t('Online πωλήσεις','Online sales'),
+      chips:t(['Πληρωμές','Απόθεμα'],['Payments','Inventory']),
+      summary:t('Για καταστήματα που θέλουν να δέχονται και να διαχειρίζονται παραγγελίες online.', 'For shops that want to take and manage orders online.'),
+      list:t(['Κατάλογος με κατηγορίες και φίλτρα','Επιλογές μεγέθους, χρώματος και τιμής','Καλάθι και ηλεκτρονικές πληρωμές','Ρύθμιση τρόπων αποστολής','Διαχείριση αποθέματος και παραγγελιών'],
+        ['Catalogue with categories and filters','Size, colour and price variations','Basket and online payments','Shipping options','Inventory and order management'])
+    }
+  ]
+  const hosting = null
+  const euro = amount => t(amount.toLocaleString('el-GR')+'€','€'+amount.toLocaleString('en-IE'))
+  const planner = `<section class="packages" id="pricing" aria-labelledby="packages-title">
+    <div class="wrap">
+      <div class="package-head">
+        <h2 id="packages-title">${t('Πακέτα για','Plans for')} <em>${t('ιστοσελίδες &amp; e-shop','websites &amp; stores')}</em></h2>
+        <p>${t('Συγκρίνετε τις επιλογές και διαλέξτε το πακέτο που ταιριάζει στην επιχείρησή σας. Η τελική προσφορά εξαρτάται από το περιεχόμενο και τις λειτουργίες που χρειάζεστε.', 'Compare the options and choose what suits your business. Your final quote depends on the content and features you need.')}</p>
       </div>
+      <div class="package-grid">${packages.map(pkg=>`
+        <article class="package">
+          <span class="stamp">${pkg.tag}</span>
+          <h3>${pkg.name}</h3>
+          <div class="cost">${pkg.cost?`<small>${t('από','from')}</small> ${euro(pkg.cost)}`:`<span>${t('Με προσφορά','Custom quote')}</span>`}</div>
+${hosting?`<p class="hosting">+ ${euro(hosting)}${t('/έτος για φιλοξενία &amp; συντήρηση','/year for hosting &amp; maintenance')}</p>`:''}
+          <div class="highlights">${pkg.chips.map(word=>`<span>${word}</span>`).join('')}</div>
+          <p class="purpose">${pkg.summary}</p>
+          <ul role="list">${pkg.list.map(item=>`<li>${icon('M4 12l5 5L20 6')}${item}</li>`).join('')}</ul>
+          <a class="button" href="#request" data-service="${pkg.service}" data-package="${pkg.name}">${t('Επιλέξτε','Choose')} ${pkg.name} ${arrow}</a>
+        </article>`).join('')}
+      </div>
+      <details class="custom-plan">
+        <summary>${t('Θέλετε εφαρμογή ή διαφορετικές λειτουργίες;','Need an app or a different set of features?')}</summary>
+        <div class="split">
+          <div><h3>${t('Διαμορφώστε το έργο σας','Build your own brief')}</h3>
+            <p>${t('Επιλέξτε όσα χρειάζεστε για την ιστοσελίδα, την εφαρμογή ή το e-shop σας. Θα τα προσθέσουμε στο αίτημα προσφοράς.', 'Select what you need for your website, app or store. Your choices will be included in the quote request.')}</p>
+          </div>
       <div class="estimate">
         <div class="choices" hidden>${plans.map(([name],i)=>`<button aria-controls="plan-${i}" aria-pressed="${!i}">${name}</button>`).join('')}</div>
         ${plans.map(([name,text,options],i)=>`<section id="plan-${i}" class="plan">
@@ -126,6 +172,9 @@ export function sections({t, prefix, services, projects, arrow, icon, offer, quo
           ${quote(i)}
         </section>`).join('')}
       </div>
+        </div>
+      </details>
+      <p class="terms">${t('Τα πακέτα είναι ενδεικτικά. Επιβεβαιώνουμε μαζί το κόστος κατασκευής και τυχόν χρεώσεις για domain, φιλοξενία, συντήρηση και άδειες πριν την έναρξη.', 'Plans are indicative. We confirm build costs and any charges for the domain, hosting, maintenance and licences before work begins.')}</p>
     </div>
   </section>`
   const questions = [

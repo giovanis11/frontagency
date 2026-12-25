@@ -80,6 +80,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
        if(rect(viewer).width>w.innerWidth)report(file,width,'zoom overflow')
        viewer.querySelector('.close').click()
        if(viewer.open)report(file,width,'failed to close modal')
+       const custom=d.querySelector('.custom-plan')
+       if (custom) custom.open=true
        const choices=all('.choices button')
        for(const [j,choice] of choices.entries()) {
          choice.click()
@@ -101,7 +103,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
        if(Math.abs(w.innerWidth-width)>1)report(file,width,'unexpected frame width')
        if(d.documentElement.scrollWidth>viewport+1)report(file,width,'horizontal overflow '+d.documentElement.scrollWidth)
        const limits=new Set()
-       for(const el of all('h1,h2,h3,.bar,.ctas,.service-grid,.service-card,.service-action,summary,form,.phone,.button,footer .bottom,nav,.rates-head,.rates-foot')){
+       const packages=all('.package')
+       if(packages.length===3&&width>950){
+         const actions=all('.package .button').map(a=>rect(a).top)
+         if(Math.max(...actions)-Math.min(...actions)>2)limits.add('package buttons misaligned')
+       }
+       for(const el of all('h1,h2,h3,.bar,.package,.cost,.highlights,.ctas,.service-grid,.service-card,.service-action,summary,form,.phone,.button,footer .bottom,nav,.rates-head,.rates-foot')){
          if(!visible(el)||!el.clientWidth||el.closest('[hidden]'))continue
          const css=w.getComputedStyle(el)
          if(['scroll','auto'].includes(css.overflowX))continue
@@ -156,6 +163,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
  details.textContent=errors.join('\n')
  const result=errors.length?'fail-'+errors.length+'-'+errors.join('|').slice(0,1800):'pass-'+count
  await fetch('/favicon.svg?front-axe='+encodeURIComponent(result),{cache:'no-store'})
- if(!errors.length && params.get('stay')!=='1')location.replace('/')
+ if(!errors.length && params.get('stay')!=='1')location.replace('/#pricing')
 })()
 </script></body></html>

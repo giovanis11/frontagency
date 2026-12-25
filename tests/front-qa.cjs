@@ -261,6 +261,16 @@ for(const {url,file,w,d,errors} of pages.values()){
       }
       total.drafts++
     }
+    const packages=[...d.querySelectorAll('.package [data-package]')]
+    assert.deepEqual(packages.map(a=>a.dataset.package),['Starter','Growth','E-shop'])
+    for(const [k,a] of packages.entries()) {
+      a.click()
+      assert.equal(service.selectedIndex,k===2?2:0)
+      assert(scope.value.includes(a.dataset.package))
+      draft(scope.value)
+      f.querySelector('.reset-scope').click()
+      assert(!scope.value)
+    }
     for(const [i,plan] of plans.entries()){
       choose(i)
       const options=[...plan.querySelectorAll('input[type=checkbox]')],cta=plan.querySelector('[data-service]')
