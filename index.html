@@ -1,330 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="el">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Front | Web Design, Digital Strategy & Automation Agency</title>
-    <meta
-      name="description"
-      content="Η Front είναι digital agency στην Ελλάδα για επαγγελματικές ιστοσελίδες, digital strategy, CRM, automation και conversion systems που οδηγούν σε μετρήσιμη ανάπτυξη."
-    />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="author" content="Front" />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="canonical" href="https://frontagency.com/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:site_name" content="Front" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Front | Web Design, Digital Strategy & Automation Agency" />
-    <meta
-      property="og:description"
-      content="Professional websites, digital strategy, CRM, automation and conversion systems for ambitious businesses."
-    />
-    <meta property="og:url" content="https://frontagency.com/" />
-    <meta property="og:image" content="https://frontagency.com/assets/generated/hero-tech-white-fade-v1.png" />
-    <meta property="og:image:width" content="1717" />
-    <meta property="og:image:height" content="916" />
-    <meta property="og:image:alt" content="Front digital agency website hero preview" />
-    <meta property="og:locale" content="el_GR" />
-    <meta property="og:locale:alternate" content="en_US" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Front | Web Design, Digital Strategy & Automation Agency" />
-    <meta
-      name="twitter:description"
-      content="Professional websites, digital strategy, CRM, automation and conversion systems for ambitious businesses."
-    />
-    <meta name="twitter:image" content="https://frontagency.com/assets/generated/hero-tech-white-fade-v1.png" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://frontagency.com/#organization",
-            "name": "Front",
-            "url": "https://frontagency.com/",
-            "logo": "https://frontagency.com/favicon.svg",
-            "email": "info@frontagency.com",
-            "telephone": ["+306948094394", "+306988702405", "+306981074739"],
-            "areaServed": ["GR", "EU", "GB", "US"],
-            "sameAs": []
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://frontagency.com/#website",
-            "url": "https://frontagency.com/",
-            "name": "Front",
-            "publisher": {
-              "@id": "https://frontagency.com/#organization"
-            },
-            "inLanguage": ["el", "en"]
-          },
-          {
-            "@type": "ProfessionalService",
-            "@id": "https://frontagency.com/#professional-service",
-            "name": "Front",
-            "url": "https://frontagency.com/",
-            "image": "https://frontagency.com/assets/generated/hero-tech-white-fade-v1.png",
-            "email": "info@frontagency.com",
-            "telephone": ["+306948094394", "+306988702405", "+306981074739"],
-            "priceRange": "$$",
-            "address": {
-              "@type": "PostalAddress",
-              "addressCountry": "GR"
-            },
-            "areaServed": ["Greece", "Europe", "United Kingdom", "United States"],
-            "serviceType": [
-              "Website Design and Development",
-              "Digital Strategy",
-              "CRM and Automation",
-              "AI Implementation",
-              "Analytics and Growth Insights"
-            ]
-          }
-        ]
-      }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css?v=front-business-page-12" />
-  </head>
-  <body>
-    <header class="floating-nav" aria-label="Main navigation" data-i18n-attr="aria-label:navAria">
-      <a class="logo-tile" href="#home" aria-label="Front home">
-        <span>F</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#home" data-i18n="navHome">Home</a>
-        <a href="for-businesses.html" data-i18n="navBusinesses">For Businesses</a>
-        <a href="#cases" data-i18n="navAbout">Our Work</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="request-link" href="#contact" data-i18n="navContact">Contact</a>
-        <div class="language-toggle" aria-label="Language selector" data-i18n-attr="aria-label:languageAria">
-          <button class="language-button is-active" type="button" data-language="el" aria-pressed="true">
-            <span class="language-flag" aria-hidden="true">🇬🇷</span>
-          </button>
-          <button class="language-button" type="button" data-language="en" aria-pressed="false">
-            <span class="language-flag" aria-hidden="true">🇬🇧</span>
-          </button>
-        </div>
-      </div>
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        aria-label="Open menu"
-        data-i18n-attr="aria-label:menuOpenAria"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </header>
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <button class="mobile-menu-overlay" type="button" aria-label="Close menu" data-menu-close data-i18n-attr="aria-label:menuCloseAria"></button>
-      <div class="mobile-menu-panel">
-        <div class="mobile-menu-header">
-          <strong data-i18n="menuLabel">Menu</strong>
-          <button class="mobile-menu-close" type="button" aria-label="Close menu" data-menu-close data-i18n-attr="aria-label:menuCloseAria">×</button>
-        </div>
-        <nav class="mobile-menu-links" aria-label="Mobile navigation" data-i18n-attr="aria-label:mobileMenuAria">
-          <a href="#home" data-i18n="navHome">Home</a>
-          <a href="for-businesses.html" data-i18n="navBusinesses">For Businesses</a>
-          <a href="#cases" data-i18n="navAbout">Our Work</a>
-        </nav>
-        <div class="mobile-menu-footer">
-          <a class="mobile-menu-request" href="#contact" data-i18n="navContact">Contact</a>
-          <div class="language-toggle mobile-menu-language" aria-label="Language selector" data-i18n-attr="aria-label:languageAria">
-            <button class="language-button is-active" type="button" data-language="el" aria-pressed="true">
-              <span class="language-flag" aria-hidden="true">🇬🇷</span>
-            </button>
-            <button class="language-button" type="button" data-language="en" aria-pressed="false">
-              <span class="language-flag" aria-hidden="true">🇬🇧</span>
-            </button>
-          </div>
-        </div>
-      </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Κατασκευή ιστοσελίδων από 400€ | Front</title>
+  <meta name="description" content="Σχεδιάζουμε και αναπτύσσουμε ιστοσελίδες, e-shop και εφαρμογές για επιχειρήσεις σε όλη την Ελλάδα.">
+  <link rel="canonical" href="https://frontagency.com/">
+  <link rel="alternate" hreflang="el" href="https://frontagency.com/">
+  <link rel="alternate" hreflang="en" href="https://frontagency.com/en/">
+  <meta property="og:url" content="https://frontagency.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Κατασκευή ιστοσελίδων από 400€ | Front">
+  <meta property="og:description" content="Σχεδιάζουμε και αναπτύσσουμε ιστοσελίδες, e-shop και εφαρμογές για επιχειρήσεις σε όλη την Ελλάδα.">
+  <meta property="og:image" content="https://frontagency.com/assets/front.webp">
+  <meta property="og:locale" content="el_GR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://frontagency.com/#professional-service","name":"Front","url":"https://frontagency.com/","email":"info@frontagency.com","telephone":["+306948094394","+306988702405","+306981074739"],"logo":"https://frontagency.com/favicon.svg","image":"https://frontagency.com/assets/front.webp","address":{"@type":"PostalAddress","addressCountry":"GR","addressLocality":"Athens"},"areaServed":["GR","EU","GB","US"],"serviceType":["Εταιρικές ιστοσελίδες","E-shop","Συστήματα κρατήσεων","Εφαρμογές κατά παραγγελία","CRM, αυτοματισμοί & AI","Στρατηγική & ανάλυση δεδομένων","Συντήρηση & υποστήριξη"]}</script>
+  <script src="script.js" defer></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="./"><svg aria-hidden="true" width="39" height="36" viewBox="0 0 39 36" fill="currentColor"><path d="M8 1h31l-2.2 8.6h-31zm-3.1 12h25l-2.2 8.6h-25zm-3.1 12h10L9.5 35H0z"/></svg>Front</a>
+    <nav id="nav" aria-label="Πλοήγηση">
+      <a href="#home">Αρχική</a>
+      <a href="#cases">Έργα</a>
+      <a href="#services">Υπηρεσίες &amp; τιμές</a>
+      <a href="for-businesses.html">Για επιχειρήσεις</a>
+    </nav>
+    <div class="actions">
+      <a class="language" lang="en" aria-label="Switch to English" href="en/" hreflang="en"><svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20"/></svg> EN</a>
+      <a class="button ink" href="#contact">Επικοινωνία <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="Μενού"><svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
     </div>
-
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-visual" aria-hidden="true">
-          <img src="assets/generated/hero-tech-white-fade-v1.png" alt="" loading="eager" />
-        </div>
-        <div class="particle-field" aria-hidden="true"></div>
-
-        <div class="hero-inner reveal">
-          <h1 data-i18n="heroTitle">Ιστοσελίδες για σύγχρονες επιχειρήσεις</h1>
-          <p data-i18n="heroText">
-            Guiding companies to success through innovative strategies, market insights and integrated
-            digital ecosystems globally.
-          </p>
-          <a class="button button-dark" href="#cases"><span data-i18n="heroCta">Δες Δουλειές Μας</span> <span>ϟ</span></a>
-        </div>
-      </section>
-
-      <section class="cases section" id="cases">
-        <div class="cases-heading reveal">
-          <h2 data-i18n="casesTitle">Cases</h2>
-          <p data-i18n="casesText">
-            Explore selected work across websites, platforms, and digital systems built to help
-            ambitious businesses grow.
-          </p>
-        </div>
-
-        <div class="cases-rail reveal delay-1">
-          <div class="cases-track" aria-label="Selected work carousel">
-            <a class="case-card-link case-card-link-featured" href="zante-blue-cruises.html" aria-label="Open Zante Blue Cruises case study">
-              <article class="case-card case-card-website">
-                <div class="case-visual case-visual-featured case-visual-project-full">
-                  <img
-                    src="assets/projects/zanteblue-project-main.jpg"
-                    alt="Zante Blue Cruises featured project preview"
-                    loading="lazy"
-                    decoding="async"
-                    width="2200"
-                    height="1194"
-                  />
-                </div>
-                <div class="case-meta">
-                  <p class="case-category" data-i18n="caseTwoCategory">Private Boat Charters</p>
-                  <h3 data-i18n="caseTwoTitle">Zante Blue Cruises</h3>
-                </div>
-              </article>
-            </a>
-
-            <a class="case-card-link case-card-link-featured" href="omerta-sea-experience.html" aria-label="Open Omerta Sea Experience case study">
-              <article class="case-card case-card-mobile">
-                <div class="case-visual case-visual-featured case-visual-project-full">
-                  <img
-                    src="assets/projects/omerta-project-main.jpg"
-                    alt="Omerta Sea Experience featured project preview"
-                    loading="lazy"
-                    decoding="async"
-                    width="2200"
-                    height="1194"
-                  />
-                </div>
-                <div class="case-meta">
-                  <p class="case-category" data-i18n="caseOneCategory">Premium Sea Experience</p>
-                  <h3 data-i18n="caseOneTitle">Omerta Sea Experience</h3>
-                </div>
-              </article>
-            </a>
-
-            <a class="case-card-link case-card-link-featured" href="marmoris-cruises.html" aria-label="Open Marmoris Cruises case study">
-              <article class="case-card case-card-marmoris">
-                <div class="case-visual case-visual-featured case-visual-project-full">
-                  <img
-                    src="assets/projects/marmoris-project-main.jpg"
-                    alt="Marmoris Cruises featured project preview"
-                    loading="lazy"
-                    decoding="async"
-                    width="2200"
-                    height="1194"
-                  />
-                </div>
-                <div class="case-meta">
-                  <p class="case-category" data-i18n="caseThreeCategory">Zakynthos Boat Rentals</p>
-                  <h3 data-i18n="caseThreeTitle">Marmoris Cruises</h3>
-                </div>
-              </article>
-            </a>
-
-          </div>
-          <div class="cases-nav" aria-label="Project navigation" data-i18n-attr="aria-label:casesNavAria">
-            <button
-              class="cases-arrow"
-              type="button"
-              data-cases-prev
-              aria-label="Show previous projects"
-              data-i18n-attr="aria-label:casesPrevAria"
-            >
-              <span aria-hidden="true">←</span>
-            </button>
-            <button
-              class="cases-arrow"
-              type="button"
-              data-cases-next
-              aria-label="Show more projects"
-              data-i18n-attr="aria-label:casesNextAria"
-            >
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-          <p class="cases-hint">
-            <span data-i18n="casesHint">Scroll, swipe, or use the arrows to explore more work.</span>
-          </p>
-        </div>
-      </section>
-
-      <section class="why-us section">
-        <div class="why-us-shell reveal">
-          <div class="why-us-copy">
-            <span class="orange-pill" data-i18n="whyUsPill">Γιατί Εμάς</span>
-            <h2 data-i18n="whyUsTitle">Τι Προσφέρει η Ομάδα μας</h2>
-          </div>
-          <div class="why-us-list" aria-label="Γιατί να επιλέξεις την Ομάδα μας" data-i18n-attr="aria-label:whyUsAria">
-            <article class="why-us-item">
-              <span class="why-us-bullet" aria-hidden="true">01</span>
-              <p data-i18n="whyUsOne">Αξιόπιστη και Έγκαιρη παράδοση</p>
-            </article>
-            <article class="why-us-item">
-              <span class="why-us-bullet" aria-hidden="true">02</span>
-              <p data-i18n="whyUsTwo">Σύγχρονο Σχεδιασμό</p>
-            </article>
-            <article class="why-us-item">
-              <span class="why-us-bullet" aria-hidden="true">03</span>
-              <p data-i18n="whyUsThree">Custom λύσεις για κάθε επιχείρηση</p>
-            </article>
-            <article class="why-us-item">
-              <span class="why-us-bullet" aria-hidden="true">04</span>
-              <p data-i18n="whyUsFour">Ανάπτυξη &amp; Ανταπόκριση</p>
-            </article>
-            <article class="why-us-item">
-              <span class="why-us-bullet" aria-hidden="true">05</span>
-              <p data-i18n="whyUsFive">Υποστήριξη μετά την παράδοση</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="request-section section" id="contact">
-        <div class="request-panel reveal">
-          <div class="request-copy">
-            <span class="request-title-accent" data-i18n="requestAccent">Επικοινώνησε Τώρα</span>
-          </div>
-          <div class="request-actions">
-            <a class="button button-dark contact-number" href="tel:+306948094394" aria-label="Call management">
-              <span class="contact-number-icon" aria-hidden="true">&#9742;</span>
-              <span>+30 6948094394</span>
-            </a>
-            <a class="button button-dark contact-number" href="tel:+306988702405" aria-label="Call technician">
-              <span class="contact-number-icon" aria-hidden="true">&#9742;</span>
-              <span>+30 6988702405</span>
-            </a>
-            <a class="button button-dark contact-number" href="tel:+306981074739" aria-label="Call contact">
-              <span class="contact-number-icon" aria-hidden="true">&#9742;</span>
-              <span>+30 6981074739</span>
-            </a>
-            <a class="button button-dark contact-email" href="mailto:info@frontagency.com">info@frontagency.com</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p>Front</p>
-      <p><span id="year"></span> <span data-i18n="footerText">Digital consulting, strategy and websites.</span></p>
-    </footer>
-
-    <script src="script.js?v=front-seo-13"></script>
-  </body>
+  </div></header>
+  <main id="main">
+    <section class="wrap hero">
+      <div>
+        <h1>Κατασκευή<br>ιστοσελίδων<br><em>από 400€</em></h1>
+        <p>Σχεδιάζουμε και αναπτύσσουμε ιστοσελίδες, e-shop και εφαρμογές για επιχειρήσεις σε όλη την Ελλάδα.</p>
+        <div class="ctas"><a class="button" data-service="0" href="#contact">Ζητήστε προσφορά <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="link" href="#cases">Δείτε τα έργα μας <svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 13l8 8 8-8"/></svg></a></div>
+      </div>
+      <div class="art"><img src="assets/front.webp" alt="" width="1254" height="1254" fetchpriority="high"></div>
+    </section>
+    <section class="work" id="cases"><div class="wrap">
+    <h2>Επιλεγμένα έργα<sup>(03)</sup></h2>
+    <div class="projects"><a href="zante-blue-cruises.html">
+      <div class="preview"><img loading="lazy" src="assets/projects/zanteblue-project-main.jpg" alt="Αρχική σελίδα Zante Blue Cruises"></div><h3>Zante Blue Cruises <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Ιδιωτικές κρουαζιέρες · 2025</span></a><a href="marmoris-cruises.html">
+      <div class="preview"><img loading="lazy" src="assets/projects/marmoris-project-main.jpg" alt="Αρχική σελίδα Marmoris Cruises"></div><h3>Marmoris Cruises <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Ενοικιάσεις σκαφών · 2024</span></a><a href="omerta-sea-experience.html">
+      <div class="preview"><img loading="lazy" src="assets/projects/omerta-project-main.jpg" alt="Αρχική σελίδα Omerta Sea Experience"></div><h3>Omerta Sea Experience <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><span>Ναυλώσεις σκαφών · 2023</span></a></div>
+  </div></section>
+    <section class="wrap rates" id="services">
+    <div><h2 id="pricing">Υπηρεσίες &amp; τιμές</h2>
+    <p>Η κατασκευή ιστοσελίδας ξεκινά από 400€. Η τελική προσφορά εξαρτάται από τον αριθμό σελίδων, τις γλώσσες και τις λειτουργίες που χρειάζεστε.</p>
+    <a class="link" href="for-businesses.html#process">Πώς δουλεύουμε <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    <div><details open>
+      <summary>Εταιρικές ιστοσελίδες<small>από 400€</small></summary>
+      <p>Παρουσιάζουμε την επιχείρησή σας, τις υπηρεσίες και τη δουλειά σας σε μια ιστοσελίδα που διαβάζεται εύκολα από κάθε συσκευή.</p><a class="link" href="#contact" data-service="0">Ζητήστε προσφορά <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </details><details >
+      <summary>E-shop<small>Με προσφορά</small></summary>
+      <p>Οργανώνουμε τον κατάλογο προϊόντων, τα φίλτρα, το καλάθι και τα βήματα μέχρι την πληρωμή.</p><a class="link" href="#contact" data-service="1">Ζητήστε προσφορά <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </details><details >
+      <summary>Συστήματα κρατήσεων<small>Με προσφορά</small></summary>
+      <p>Συνδέουμε την επιλογή υπηρεσίας και ημερομηνίας με το ημερολόγιό σας και την επιβεβαίωση της κράτησης.</p><a class="link" href="#contact" data-service="2">Ζητήστε προσφορά <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </details><details >
+      <summary>Εφαρμογές κατά παραγγελία<small>Με προσφορά</small></summary>
+      <p>Σχεδιάζουμε εργαλεία για την ομάδα και τους πελάτες σας, όπως πίνακες διαχείρισης και πύλες συνεργατών.</p><a class="link" href="#contact" data-service="3">Ζητήστε προσφορά <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </details><details >
+      <summary>CRM, αυτοματισμοί & AI<small>Με προσφορά</small></summary>
+      <p>Συνδέουμε τις φόρμες με το CRM σας. Οργανώνουμε υπενθυμίσεις, αυτόματες απαντήσεις και ταξινόμηση αιτημάτων με AI.</p><a class="link" href="#contact" data-service="4">Ζητήστε προσφορά <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </details><details >
+      <summary>Στρατηγική & ανάλυση δεδομένων<small>Με προσφορά</small></summary>
+      <p>Εξετάζουμε πώς βρίσκουν οι πελάτες την ιστοσελίδα σας και πού εγκαταλείπουν μια αγορά ή μια κράτηση.</p><a class="link" href="#contact" data-service="5">Ζητήστε προσφορά <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </details><details >
+      <summary>Συντήρηση & υποστήριξη<small>Με προσφορά</small></summary>
+      <p>Μετά τη δημοσίευση αναλαμβάνουμε ενημερώσεις περιεχομένου, τεχνικές διορθώσεις και νέες λειτουργίες.</p><a class="link" href="#contact" data-service="6">Ζητήστε προσφορά <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </details></div>
+  </section></main>
+  <footer id="contact"><div class="wrap">
+    <div class="contact-grid"><div><h2>Ας μιλήσουμε</h2>
+    <a class="email" href="mailto:info@frontagency.com">info@frontagency.com</a>
+    <a class="phone" href="tel:+306948094394"><span>Διοίκηση</span>+30 694 809 4394</a><a class="phone" href="tel:+306988702405"><span>Τεχνικό τμήμα</span>+30 698 870 2405</a><a class="phone" href="tel:+306981074739"><span>Πληροφορίες</span>+30 698 107 4739</a>
+    </div>
+    <form action="mailto:info@frontagency.com" method="post" enctype="text/plain">
+      <h3>Ζητήστε προσφορά</h3>
+      <label>Ονοματεπώνυμο<input name="name" required autocomplete="name" maxlength="100" pattern=".*\S.*"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+      <label>Υπηρεσία<select name="service"><option>Εταιρικές ιστοσελίδες</option><option>E-shop</option><option>Συστήματα κρατήσεων</option><option>Εφαρμογές κατά παραγγελία</option><option>CRM, αυτοματισμοί & AI</option><option>Στρατηγική & ανάλυση δεδομένων</option><option>Συντήρηση & υποστήριξη</option><option>Άλλο</option></select></label>
+      <label>Τι χρειάζεστε;<textarea name="brief" required rows="3" maxlength="600" placeholder="Περιγράψτε το έργο σας"></textarea></label>
+      <button class="button">Σύνταξη email <svg aria-hidden="true" class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
+      <small>Το αίτημα ανοίγει στην εφαρμογή email σας για έλεγχο και αποστολή.</small>
+      <div hidden role="status"><p>Δεν άνοιξε η εφαρμογή; Αντιγράψτε το κείμενο και στείλτε το στο info@frontagency.com.</p><textarea aria-label="Προσχέδιο email" rows="5" readonly></textarea></div>
+    </form></div>
+    <div class="bottom"><a class="brand" href="./"><svg aria-hidden="true" width="39" height="36" viewBox="0 0 39 36" fill="currentColor"><path d="M8 1h31l-2.2 8.6h-31zm-3.1 12h25l-2.2 8.6h-25zm-3.1 12h10L9.5 35H0z"/></svg>Front</a><span>© 2026 Front · Αθήνα, Ελλάδα</span><a class="link" href="#home">Κορυφή <svg aria-hidden="true" class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 13l8 8 8-8"/></svg></a></div>
+  </div></footer>
+</body>
 </html>

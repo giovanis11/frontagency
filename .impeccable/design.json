@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T02:52:15.517Z",
+  "title": "Front design system",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "role": "primary",
+        "displayName": "blue",
+        "tonalRamp": [
+          "oklch(15% 0.060 266)",
+          "oklch(26% 0.100 266)",
+          "oklch(38% 0.160 266)",
+          "oklch(49% 0.220 266)",
+          "oklch(61% 0.190 266)",
+          "oklch(72% 0.130 266)",
+          "oklch(84% 0.080 266)",
+          "oklch(95% 0.025 266)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "ink",
+        "tonalRamp": [
+          "oklch(15% 0.006 266)",
+          "oklch(26% 0.010 266)",
+          "oklch(38% 0.016 266)",
+          "oklch(49% 0.022 266)",
+          "oklch(61% 0.019 266)",
+          "oklch(72% 0.013 266)",
+          "oklch(84% 0.008 266)",
+          "oklch(95% 0.003 266)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "muted",
+        "tonalRamp": [
+          "oklch(15% 0.006 266)",
+          "oklch(26% 0.010 266)",
+          "oklch(38% 0.016 266)",
+          "oklch(49% 0.022 266)",
+          "oklch(61% 0.019 266)",
+          "oklch(72% 0.013 266)",
+          "oklch(84% 0.008 266)",
+          "oklch(95% 0.003 266)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "paper",
+        "tonalRamp": [
+          "oklch(15% 0.006 266)",
+          "oklch(26% 0.010 266)",
+          "oklch(38% 0.016 266)",
+          "oklch(49% 0.022 266)",
+          "oklch(61% 0.019 266)",
+          "oklch(72% 0.013 266)",
+          "oklch(84% 0.008 266)",
+          "oklch(95% 0.003 266)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "line",
+        "tonalRamp": [
+          "oklch(15% 0.006 266)",
+          "oklch(26% 0.010 266)",
+          "oklch(38% 0.016 266)",
+          "oklch(49% 0.022 266)",
+          "oklch(61% 0.019 266)",
+          "oklch(72% 0.013 266)",
+          "oklch(84% 0.008 266)",
+          "oklch(95% 0.003 266)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "white",
+        "tonalRamp": [
+          "oklch(15% 0.000 266)",
+          "oklch(26% 0.000 266)",
+          "oklch(38% 0.000 266)",
+          "oklch(49% 0.000 266)",
+          "oklch(61% 0.000 266)",
+          "oklch(72% 0.000 266)",
+          "oklch(84% 0.000 266)",
+          "oklch(95% 0.000 266)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "field",
+        "tonalRamp": [
+          "oklch(15% 0.006 266)",
+          "oklch(26% 0.010 266)",
+          "oklch(38% 0.016 266)",
+          "oklch(49% 0.022 266)",
+          "oklch(61% 0.019 266)",
+          "oklch(72% 0.013 266)",
+          "oklch(84% 0.008 266)",
+          "oklch(95% 0.003 266)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero heading"
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu",
+        "value": "0 24px 24px #17234512",
+        "purpose": "Mobile navigation"
+      }
+    ],
+    "motion": [
+      {
+        "name": "mark",
+        "value": "transform .65s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Pointer tilt"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "max-380",
+        "value": "380px"
+      },
+      {
+        "name": "max-550",
+        "value": "550px"
+      },
+      {
+        "name": "max-760",
+        "value": "760px"
+      },
+      {
+        "name": "max-950",
+        "value": "950px"
+      },
+      {
+        "name": "max-1100",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Quote",
+      "kind": "button",
+      "refersTo": "quote",
+      "description": "Link to the contact form.",
+      "html": "<a href=\"#contact\" class=\"ds-quote\">Ζητήστε προσφορά <svg aria-hidden=\"true\" class=\"ds-arrow\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-quote{display:inline-flex;align-items:center;gap:20px;font:570 16px Inter,Arial,sans-serif;background:var(--blue,#2049f5);color:white;padding:0 25px;min-height:56px;border-radius:100px;text-decoration:none}.ds-quote:hover{background:#1634c1}:focus-visible{outline:3px solid #527bff;outline-offset:5px}"
+    },
+    {
+      "name": "Contact",
+      "kind": "button",
+      "refersTo": "contact",
+      "description": "Link to the contact form.",
+      "html": "<a href=\"#contact\" class=\"ds-contact\">Επικοινωνία <svg aria-hidden=\"true\" class=\"ds-arrow\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-contact{display:inline-flex;align-items:center;gap:13px;font:570 15px Inter,Arial,sans-serif;background:var(--ink,#101117);color:white;padding:0 21px;min-height:47px;border-radius:100px;text-decoration:none}.ds-contact:hover{background:#2049f5}:focus-visible{outline:3px solid #527bff;outline-offset:5px}"
+    },
+    {
+      "name": "Email",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contact form field.",
+      "html": "<input class=\"ds-field\" aria-label=\"Email\" type=\"email\" placeholder=\"Email\">",
+      "css": ".ds-field{font:16px Inter,Arial,sans-serif;padding:12px;background:#21232c;color:white;border:1px solid #494d5c;border-radius:8px}.ds-field::placeholder{color:#b4b8c5}.ds-field:hover{border-color:#94b1ff}:focus-visible{outline:3px solid #527bff;outline-offset:5px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Section link.",
+      "html": "<a class=\"ds-link\" href=\"#cases\">Έργα</a>",
+      "css": ".ds-link{color:var(--ink,#101117);font:520 15px Inter,Arial,sans-serif;text-decoration:none}.ds-link:hover{color:var(--blue,#2049f5)}:focus-visible{outline:3px solid #527bff;outline-offset:5px}"
+    },
+    {
+      "name": "Service",
+      "kind": "custom",
+      "refersTo": "service",
+      "description": "Expandable pricing row.",
+      "html": "<details class=\"ds-service\"><summary>Εταιρικές ιστοσελίδες</summary>από 400€</details>",
+      "css": ".ds-service{font:570 18px Inter,Arial,sans-serif;padding:22px 0;border-top:1px solid var(--line,#dce0ea)}.ds-service summary:hover{color:var(--blue,#2049f5)}:focus-visible{outline:3px solid #527bff;outline-offset:5px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Front in blue glass",
+    "overview": "Front gives Greek businesses a starting price and a direct way to ask for a quote. A single blue glass initial balances the offer.\n\nClient screenshots carry the portfolio. The dark footer groups the contact details and email form.",
+    "keyCharacteristics": [
+      "Slanted strokes in the mark",
+      "Large Greek headings",
+      "Blue pricing and quote actions"
+    ],
+    "rules": [],
+    "dos": [
+      "Check both languages at phone widths."
+    ],
+    "donts": [
+      "Avoid adding unconfirmed package prices."
+    ]
+  }
+}
