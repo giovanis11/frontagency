@@ -7,7 +7,7 @@ const path = require('node:path')
 const assert = require('node:assert/strict')
 const root = path.resolve(process.argv[2] || path.join(__dirname,'..'))
 const read = file => fs.readFileSync(path.join(root,file),'utf8')
-const canonicalOrigin = 'https://frontagency.com'
+const canonicalOrigin = 'https://digitalfront.gr'
 const toFile = url => decodeURIComponent(url.pathname.slice(1)) + (url.pathname.endsWith('/') ? 'index.html' : '')
 const site = new JSDOM(read('sitemap.xml'), {contentType:'text/xml'}).window.document
 const urls = [...site.querySelectorAll('loc')].map(e=>new URL(e.textContent.trim()))

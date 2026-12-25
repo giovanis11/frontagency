@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 mkdirSync('en', {recursive:true})
 
-const origin = 'https://frontagency.com'
+const origin = 'https://digitalfront.gr'
 const email = 'info@frontagency.com'
 const phones = ['6948094394','6988702405','6981074739']
 const icon = (path, cls='') => `<svg aria-hidden="true" class="${cls}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`

@@ -21,4 +21,4 @@ With the preview server running at the site root, open [the layout checker](http
 - Check the €400 starting price and agree on any advertised inclusions or taxes. The site gives no fixed price for other services.
 - Test the quote handoff with the recipient's preferred mail client. The visitor sends the message manually. No form data is stored or submitted to a server.
 - Confirm Front’s role on Marmoris Cruises, whose current footer credits GNT Media. Review the project descriptions and live links with the team. The previous percentages had no stated baseline or reporting period and are omitted pending verification.
-- Verify that the deployment uses the canonical domain `frontagency.com` and serves the English subdirectory.
+- Verify that the deployment uses the canonical domain `digitalfront.gr` and serves the English subdirectory.
