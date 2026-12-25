@@ -1,0 +1,147 @@
+// Shared sections for the Greek and English pages.
+export function sections({t, prefix, services, projects, arrow, icon, offer, quote, steps}) {
+  const seeSite = t('Δείτε το site','Visit website')
+  const study = t('Δείτε το έργο','View case study')
+  const how = t('Πώς δουλεύουμε','How we work')
+  const price = t('Τιμές','Pricing')
+  const faqTitle = t('Συχνές ερωτήσεις','Frequently asked questions')
+  const live = p => `<a class="link live" href="https://${p.domain}/" target="_blank" rel="noopener noreferrer">${seeSite} ${arrow}</a>`
+  const story = [
+    {
+      city:t('Ζάκυνθος','Zakynthos'),
+      lead:t('Ο επισκέπτης συγκρίνει σκάφη και προορισμούς και στέλνει την ημερομηνία και το μέγεθος της παρέας του.', 'Guests can compare boats and destinations, then send their preferred date and group size.'),
+      route:t(['Επιλογή διαδρομής','Σύγκριση σκαφών','Αίτημα για συγκεκριμένη ημέρα'],['Choose a route','Compare boats','Request a date']),
+      point:t('Η χωρητικότητα και ο εξοπλισμός φαίνονται δίπλα σε κάθε σκάφος. Έτσι μια οικογένεια μπορεί να επιλέξει κατάλληλο σκάφος πριν επικοινωνήσει.', 'Each boat lists capacity and equipment so a family can narrow the choices before getting in touch.')
+    },
+    {
+      city:t('Ζάκυνθος','Zakynthos'),
+      lead:t('Φωτογραφίες από τις σπηλιές του Κεριού, τις θαλάσσιες χελώνες και το ηλιοβασίλεμα βοηθούν τον επισκέπτη να διαλέξει εκδρομή.', 'Photos of Keri Caves, sea turtles and sunset trips help guests decide what they want to see.'),
+      route:t(['Εικόνες της ακτής','Επιλογή εκδρομής','Μήνυμα στο WhatsApp'],['Explore the coast','Pick a cruise','Ask via WhatsApp']),
+      point:t('Ο επισκέπτης που θέλει να ρωτήσει για τον καιρό ή τη διαθεσιμότητα βρίσκει τηλέφωνο και WhatsApp όσο διαβάζει για τις εκδρομές.', 'Guests with questions about the weather or availability can reach the operator by phone or WhatsApp while exploring the cruises.')
+    },
+    {
+      city:t('Χαλκίδα','Halkida'),
+      lead:t('Από μια ημερήσια εκδρομή μέχρι μια ιδιωτική διαδρομή, οι επισκέπτες βρίσκουν το σκάφος που τους ταιριάζει και ρωτούν για τη διαθεσιμότητα.', 'From a day trip to a custom charter, visitors can find a boat that suits their plans and ask about availability.'),
+      route:t(['Τύπος ναύλωσης','Προτίμηση σκάφους','Ερώτηση διαθεσιμότητας'],['Choose a charter','Select a boat','Check availability']),
+      point:t('Η φόρμα επιτρέπει στον επισκέπτη να δηλώσει προτίμηση σκάφους. Η ομάδα γνωρίζει από την πρώτη επαφή για ποιο σκάφος ενδιαφέρεται.', 'The enquiry includes a preferred boat, giving the team a useful detail to work with from the first message.')
+    }
+  ]
+  const expand = icon('M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6')
+  const screen = (p,large=false) => `<a class="screen ${p.image}" data-zoom href="${prefix}assets/projects/${p.image}-project-main.jpg" aria-label="${p.domain.replace('www.','')} · ${t('Μεγέθυνση','Enlarge')} · ${p.name}">
+    <span class="window"><span class="toolbar"><i></i>${p.domain.replace('www.','')}</span>
+      <img src="${prefix}assets/projects/${p.image}.webp" width="1320" height="716" ${large?'fetchpriority="high"':'loading="lazy"'} alt="${t('Αρχική σελίδα','Homepage of')} ${p.name}">
+    </span><span class="expand">${expand}</span>
+  </a>`
+  const viewer = `<dialog class="viewer" aria-label="${t('Προεπισκόπηση έργου','Project preview')}"><button class="zoom" aria-pressed="false">${t('Μεγέθυνση','Zoom')}</button><button class="close" aria-label="${t('Κλείσιμο','Close')}" autofocus>${icon('M5 5l14 14M5 19 19 5')}</button><div></div></dialog>`
+  const portfolio = `<section class="showcase" id="cases" aria-labelledby="selected">
+    <div class="wrap">
+      <div class="gallery-head">
+        <h2 id="selected">${t('Επιλεγμένα έργα','Selected work')}</h2>
+        <div class="controls" hidden>
+          <span aria-live="polite" aria-atomic="true"></span>
+          <button aria-label="${t('Προηγούμενο έργο','Previous project')}">${icon('M20 12H4m7-7-7 7 7 7')}</button>
+          <button aria-label="${t('Επόμενο έργο','Next project')}">${icon('M4 12h16m-7-7 7 7-7 7')}</button>
+        </div>
+      </div>
+      ${projects.map((p,i)=>`<article class="feature" id="work-${p.image}">
+        ${screen(p)}
+        <div class="feature-info">
+          <div class="location">${story[i].city} · ${p.year}</div>
+          <h3>${p.name}</h3>
+          <p>${story[i].lead}</p>
+          <div class="feature-links"><a class="button" href="${p.slug}.html">${study} ${arrow}</a>${live(p)}</div>
+        </div>
+      </article>`).join('')}
+      <div class="reel" hidden>${projects.map(p=>`<button aria-controls="work-${p.image}"><img width="80" height="44" loading="lazy" src="${prefix}assets/projects/${p.image}.webp" alt="">${p.name}</button>`).join('')}</div>
+    </div>
+  </section>${viewer}`
+
+  function casePage(p,i,next){
+    const info = story[i]
+    return `<article class="wrap case">
+      <a class="link" href="./#work-${p.image}">${t('Όλα τα έργα','All work')} ${arrow}</a>
+      <h1>${p.name}</h1>
+      <div class="meta"><span>${info.city} · ${p.year} · ${p.scope}</span>${live(p)}</div>
+      ${screen(p,true)}
+      <div class="story"><div><h2>${p.goal}</h2><p class="focus">${p.focus}</p></div>
+        <div><h3>${t('Η ανάγκη','The brief')}</h3><p>${p.story}</p>
+        <h3>${t('Η σχεδιαστική επιλογή','Design decision')}</h3><p>${p.design}</p><p>${info.point}</p></div>
+      </div>
+      <section class="journey"><h2>${t('Η διαδρομή του επισκέπτη','The visitor journey')}</h2>
+        <ol>${info.route.map(label=>`<li><h3>${label}</h3></li>`).join('')}</ol>
+        <a class="link" href="#request" data-service="0">${t('Συζητήστε ένα αντίστοιχο έργο','Discuss a similar project')} ${arrow}</a>
+      </section>
+      <a class="next" href="${next.slug}.html"><span>${t('Επόμενο έργο','Next project')}</span><strong>${next.name} ${arrow}</strong></a>
+    </article>${viewer}`
+  }
+
+  const athens = `<img class="athens" src="${prefix}assets/athens.webp" loading="lazy" width="1200" height="900" alt="${t('Γυάλινη απεικόνιση του Παρθενώνα','Illustration of the Parthenon in blue glass')}">`
+  const studio = `<section id="studio" class="studio wrap">
+    ${athens}
+    <div><h2>${t('Η Front στην Αθήνα','Front in Athens')}</h2>
+      <p>${t('Η Front είναι ομάδα σχεδιασμού και ανάπτυξης με έδρα την Αθήνα. Δουλεύουμε με επιχειρήσεις σε όλη την Ελλάδα, από εταιρείες τουρισμού μέχρι καταστήματα και επαγγελματίες.', 'Front is a design and development team based in Athens. We work with businesses across Greece, from tour operators to shops and professional practices.')}</p>
+      <p>${t('Πριν σχεδιάσουμε μια σελίδα, θέλουμε να δούμε πώς εξυπηρετείτε έναν πελάτη σήμερα. Για παράδειγμα, αν κάθε κράτηση ξεκινά με τις ίδιες ερωτήσεις στο τηλέφωνο, μπορούμε να συγκεντρώσουμε αυτές τις πληροφορίες από το πρώτο αίτημα.', 'Before designing a page, we look at how you handle a customer today. If every booking starts with the same questions on the phone, we can collect those details in the first enquiry.')}</p>
+      <a class="link" href="for-businesses.html">${t('Λύσεις για επιχειρήσεις','Business solutions')} ${arrow}</a>
+    </div>
+  </section>`
+  const process = `<section id="process" class="process"><div class="wrap"><h2>${how}</h2>
+    <ol>${steps.map(([name,text])=>`<li><h3>${name}</h3><p>${text}</p></li>`).join('')}</ol></div>
+  </section>`
+
+  const checklist = [
+    [t('Κινητό και ταχύτητα','Mobile experience and speed'), t('Ελέγχουμε αν διαβάζονται τα κείμενα, αν τα κουμπιά πατιούνται εύκολα και αν οι φωτογραφίες καθυστερούν την πρώτη προβολή.', 'We check text size, tap targets and whether large photographs slow down the first screen.')],
+    [t('Αναζήτηση και παλιοί σύνδεσμοι','Search and existing links'), t('Εξετάζουμε τίτλους, περιγραφές και χάρτη του site. Σε ανασχεδιασμό αντιστοιχίζουμε τις παλιές διευθύνσεις με τις νέες σελίδες.', 'We review titles, descriptions and your sitemap. For a redesign, we map existing addresses to the new pages.')],
+    [t('Αιτήματα και παραγγελίες','Enquiries and orders'), t('Δοκιμάζουμε τη διαδρομή του πελάτη μέχρι το τέλος. Σε ένα e-shop αυτό σημαίνει δοκιμαστική παραγγελία, ενώ σε μια φόρμα ελέγχουμε τι λαμβάνει η ομάδα σας.', 'We test the entire customer journey. In a shop that means a test order. For an enquiry form we check what your team receives.')],
+    [t('Παράδοση στην ομάδα σας','Handover to your team'), t('Καταγράφουμε πού βρίσκονται το domain και η φιλοξενία, τι μπορεί να αλλάξει η ομάδα σας και ποιος αναλαμβάνει την τεχνική υποστήριξη.', 'We document where the domain and hosting are managed, what your team can edit and who handles support.')]
+  ]
+  const launch = `<section class="wrap split launch">
+    <div><h2>${t('Πριν βγει το site στον αέρα','Before your site goes live')}</h2>
+      <p>${t('Τι ελέγχουμε μαζί, ανάλογα με το έργο σας.', 'What we review with you, depending on your project.')}</p>
+    </div>
+    <div>${checklist.map(([name,detail])=>`<div><h3>${icon('M4 13l5 5L21 6')} ${name}</h3><p>${detail}</p></div>`).join('')}</div>
+  </section>`
+  const plans = [
+    [t('Ιστοσελίδα','Website'),t('Σελίδες, γλώσσες και έτοιμο υλικό επηρεάζουν το κόστος. Η αρχική τιμή αφορά ιστοσελίδα παρουσίασης.', 'The starting price is for a business website. Page count, languages and content preparation affect the final cost.'),
+      t(['Δεύτερη γλώσσα','Κρατήσεις','Νέα κείμενα','Μεταφορά παλιού site'],['Second language','Bookings','Copywriting','Site migration'])],
+    [t('Εφαρμογή','App'),t('Για την πρώτη έκδοση υπολογίζουμε τις οθόνες, τους ρόλους των χρηστών και τις συνδέσεις με άλλα εργαλεία.', 'For a first release, we scope the screens, user permissions and connections to existing tools.'),
+      t(['Λογαριασμοί χρηστών','Συνδρομές','CRM','Σύνδεση με API'],['User accounts','Subscriptions','CRM','API integration'])],
+    ['E-shop',t('Το κόστος εξαρτάται από τον όγκο του καταλόγου και τη σύνδεση του καταστήματος με πληρωμές, μεταφορικές και αποθήκη.', 'Catalogue size, payment methods, shipping and inventory integrations determine the scope of a store.'),
+      t(['Εισαγωγή προϊόντων','Πληρωμές','Μεταφορικές','Σύνδεση αποθήκης'],['Product import','Payments','Shipping','Inventory sync'])]
+  ]
+  const planner = `<section class="planner" id="pricing">
+    <div class="wrap split">
+      <div><h2>${t('Πόσο θα κοστίσει το έργο σας;','What will your project cost?')}</h2>
+        <p>${t('Επιλέξτε το είδος του έργου και τις λειτουργίες που σας ενδιαφέρουν. Οι επιλογές σας θα μπουν στο αίτημα προσφοράς.', 'Choose your project type and the features you need. We’ll add your selections to your enquiry.')}</p>
+        <p>${t('Συζητάμε ξεχωριστά τα έξοδα για domain, φιλοξενία, άδειες εργαλείων και συντήρηση, ώστε να γνωρίζετε και το κόστος μετά τη δημοσίευση.', 'We discuss domain registration, hosting, software licences and maintenance separately so you can plan for running costs after launch.')}</p>
+      </div>
+      <div class="estimate">
+        <div class="choices" hidden>${plans.map(([name],i)=>`<button aria-controls="plan-${i}" aria-pressed="${!i}">${name}</button>`).join('')}</div>
+        ${plans.map(([name,text,options],i)=>`<section id="plan-${i}" class="plan">
+          <h3>${name}</h3>
+          <strong>${i?t('Εξατομικευμένη προσφορά','Custom quote'):offer}</strong>
+          <p>${text}</p>
+          <fieldset hidden><legend>${t('Ποιες λειτουργίες χρειάζεστε;','Which features do you need?')}</legend>
+            ${options.map(o=>`<label><input type="checkbox" value="${o}">${o}</label>`).join('')}
+          </fieldset>
+          ${quote(i)}
+        </section>`).join('')}
+      </div>
+    </div>
+  </section>`
+  const questions = [
+    [t('Τι σημαίνει «από 400€»;','What does “from €400” cover?'),t('Είναι η τιμή εκκίνησης για μια ιστοσελίδα παρουσίασης. Πριν συμφωνήσουμε, ορίζουμε ποιες σελίδες, λειτουργίες και γλώσσες περιλαμβάνει η προσφορά, ποιος ετοιμάζει το υλικό και ποιο είναι το τελικό ποσό με τους σχετικούς φόρους.', 'It is the starting price for a business website. Before you agree, we specify the pages, features, languages, who prepares the content and the final total including applicable taxes.')],
+    [t('Πότε μπορεί να είναι έτοιμο το site;','When can my site go live?'),t('Για να δώσουμε ημερομηνία, χρειαζόμαστε τη λίστα των σελίδων, τις συνδέσεις με άλλα συστήματα και μια εικόνα του διαθέσιμου υλικού. Αν έχετε εγκαίνια ή ξεκινά η σεζόν σας, γράψτε μας την ημερομηνία για να δούμε τι προλαβαίνει να βγει πρώτο.', 'We can propose a schedule once we know the pages, integrations and available content. If you have an opening or a seasonal deadline, include the date so we can identify what to launch first.')],
+    [t('Τι υλικό χρειάζεστε από εμένα;','What do I need to provide?'),t('Στείλτε μας μια σύντομη περιγραφή της επιχείρησης, το λογότυπο, φωτογραφίες και τυχόν υπάρχοντα κείμενα. Αν κάτι λείπει, συμφωνούμε μαζί ποιος θα το ετοιμάσει.', 'A short business description, your logo, photos and any existing copy are a good start. We can agree together who prepares anything missing.')],
+    [t('Μπορώ να κρατήσω το domain και το email μου;','Can I keep my domain and email?'),t('Συνήθως ναι. Σε ανασχεδιασμό ελέγχουμε πού φιλοξενούνται το site και το email, ποιες διευθύνσεις σελίδων αλλάζουν και πού χρειάζονται ανακατευθύνσεις.', 'Usually, yes. For a redesign we review your hosting and email setup, identify changed page addresses and plan redirects.')],
+    [t('Θα μπορούν να με βρίσκουν στη Google;','Will people find me on Google?'),t('Δουλεύουμε τους τίτλους, τις περιγραφές, τη δομή των σελίδων και τον χάρτη του site. Αυτά βοηθούν τις μηχανές αναζήτησης να διαβάσουν το περιεχόμενο. Η κατάταξη εξαρτάται και από τον ανταγωνισμό και το περιεχόμενό σας.', 'We work on page titles, descriptions, site structure and a sitemap to help search engines read the content. Rankings also depend on competition and the quality of your content.')],
+    [t('Χρειάζομαι φόρμα ή σύστημα κρατήσεων;','Do I need a form or a booking system?'),t('Αν πρέπει να ελέγξετε τη διαθεσιμότητα πριν απαντήσετε, αρκεί συχνά μια φόρμα με ημερομηνία και αριθμό ατόμων. Για άμεση δέσμευση ώρας ή προκαταβολή, εξετάζουμε σύστημα κρατήσεων.', 'If you confirm availability yourself, a form with a date and group size may be enough. For instant reservations or deposits we can scope a booking system.')],
+    [t('Θα μπορώ να κάνω αλλαγές μόνος μου;','Can I update the site myself?'),t('Αν αλλάζετε συχνά τιμές, προϊόντα ή άρθρα, ορίζουμε από την αρχή τι θα διαχειρίζεστε από πίνακα ελέγχου. Κατά την παράδοση σας δείχνουμε πώς γίνονται οι αλλαγές.', 'If you often change prices, products or articles, we define what you want to edit in a dashboard up front. At handover we show you how to make those changes.')],
+    [t('Τι γίνεται με τους λογαριασμούς και τον κώδικα;','What about accounts and source code?'),t('Πριν ξεκινήσουμε συμφωνούμε σε ποιον ανήκουν οι λογαριασμοί, ποιες προσβάσεις παραδίδονται και τι καλύπτουν οι άδειες των εργαλείων τρίτων. Πείτε μας αν χρειάζεστε και το αποθετήριο κώδικα.', 'Before work begins, we agree who owns the accounts, which access credentials are handed over and what third-party licences cover. Tell us if you need repository access.')],
+    [t('Υπάρχει υποστήριξη μετά την παράδοση;','Is support available after launch?'),t('Μπορούμε να αναλάβουμε τεχνικές ενημερώσεις, αλλαγές περιεχομένου και διορθώσεις. Συμφωνούμε το εύρος και τη χρέωση της συντήρησης χωριστά από τις νέες λειτουργίες.', 'We can handle technical updates, content edits and fixes. We agree on the scope and price of ongoing maintenance separately from new features.')]
+  ]
+  const faq = `<section class="wrap split faq" id="faq">
+    <div><h2>${faqTitle}</h2><a class="link" href="#contact">${t('Ρωτήστε μας','Ask us a question')} ${arrow}</a></div>
+    <div>${questions.map(([question,answer])=>`<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}</div>
+  </section>`
+  return {portfolio,casePage,studio,launch,process,planner,faq,price,how,faqTitle,athens}
+}

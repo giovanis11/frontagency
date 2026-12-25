@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front · Responsive checks</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+body{font:16px/1.5 system-ui;margin:2em;color:#121524;background:#f5f6fa}h1{font-size:22px}
+iframe{position:absolute;left:2em;top:125px;transform:scale(.62);transform-origin:top left;border:0;background:white;pointer-events:none}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head>
+<body><h1>Front · Responsive checks</h1>
+<p role="status">Reading sitemap…</p><pre></pre>
+<iframe title="Local Front preview" height="960" width="1440" inert></iframe>
+<script>
+(async()=>{
+ const frame=document.querySelector('iframe'),status=document.querySelector('[role=status]'),details=document.querySelector('pre')
+ if(!['127.0.0.1','localhost','[::1]'].includes(location.hostname)) {
+   status.textContent='Run these tests on a local development server.'
+   return
+ }
+ const errors=[], params=new URLSearchParams(location.search)
+ const widths=[320,360,375,390,430,550,650,760,768,950,951,960,1024,1100,1280,1440,1920]
+ const twoFrames=()=>new Promise(resolve=>{requestAnimationFrame(()=>requestAnimationFrame(resolve));setTimeout(resolve,250)})
+ let count=0
+ function render(message){status.textContent=message}
+ function report(file,width,issue) {errors.push(file+' @ '+width+' '+issue)}
+ try {
+   const xml=new DOMParser().parseFromString(await (await fetch('/sitemap.xml',{cache:'no-store'})).text(),'application/xml')
+   const pages=[...xml.querySelectorAll('loc')].map(e=>new URL(e.textContent.trim()).pathname)
+   if(pages.length<10)throw Error('Missing sitemap pages')
+   for(const file of pages){
+     render('Checking '+file+' · '+count+' layouts complete')
+     await new Promise((ok,fail)=>{
+       const timer=setTimeout(()=>fail(Error('Timeout loading '+file)),15000)
+       frame.onload=()=>{clearTimeout(timer);ok()}
+       frame.src=file
+     })
+     const d=frame.contentDocument,w=frame.contentWindow
+     if(!d?.querySelector('h1'))throw Error('No heading on '+file)
+     const all=selector=>[...d.querySelectorAll(selector)]
+     const visible=e=>e&&e.getClientRects().length&&e.offsetWidth&&e.offsetHeight&&w.getComputedStyle(e).visibility!=='hidden'
+     const rect=e=>e.getBoundingClientRect()
+     const label=e=>e.id||e.classList[0]||e.tagName
+     // Avoid animation timing artefacts while measuring.
+     const style=d.createElement('style');style.textContent='*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}'
+     d.head.append(style)
+     for(const img of d.images)img.loading='eager'
+     await d.fonts.ready
+     await Promise.all([...d.images].map(img=>img.decode().catch(()=>report(file,0,'broken image '+img.getAttribute('src')))))
+     if(!d.styleSheets.length||![...d.styleSheets].some(sheet=>sheet.href))report(file,0,'missing stylesheet')
+     const axe = d.createElement('script')
+     await new Promise((ok,fail)=>{axe.onload=ok;axe.onerror=fail;axe.src='/tests/node_modules/axe-core/axe.min.js';d.head.append(axe)})
+     const violations = new Set()
+     for(const width of [1440,390]) {
+       frame.width=width
+       await twoFrames()
+       const {violations:found}=await w.axe.run(d,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})
+       for (const v of found)violations.add(v.id+' '+v.nodes.slice(0,2).map(n=>n.target.join('/')).join('&'))
+       const preview=d.querySelector('.screen')
+       preview.click()
+       const viewer=d.querySelector('.viewer')
+       await viewer.querySelector('img').decode()
+       if(!viewer.open)report(file,width,'dialog did not open')
+       if(rect(viewer).width>w.innerWidth)report(file,width,'dialog too wide')
+       viewer.querySelector('.zoom').click()
+       await twoFrames()
+       if(rect(viewer).width>w.innerWidth)report(file,width,'zoom overflow')
+       viewer.querySelector('.close').click()
+       if(viewer.open)report(file,width,'failed to close modal')
+       const choices=all('.choices button')
+       for(const [j,choice] of choices.entries()) {
+         choice.click()
+         const plan=d.getElementById('plan-'+j)
+         plan.querySelector('input').click()
+         if(plan.hidden||d.querySelector('form').elements.service.selectedIndex!==j ||!d.querySelector('form').elements.scope.value) report(file,width,'planner sync')
+         if(d.documentElement.scrollWidth>d.documentElement.clientWidth+1) report(file,width,'planner overflow')
+         d.querySelector('.reset-scope').click()
+         const tab=all('.reel button')[j]
+         tab.click()
+         if(d.getElementById(tab.getAttribute('aria-controls')).hidden)report(file,width,'gallery')
+       }
+     }
+     if (violations.size) report(file,0,[...violations].join(','))
+     for(const width of widths) {
+       frame.width=width
+       await twoFrames()
+       const viewport=d.documentElement.clientWidth
+       if(Math.abs(w.innerWidth-width)>1)report(file,width,'unexpected frame width')
+       if(d.documentElement.scrollWidth>viewport+1)report(file,width,'horizontal overflow '+d.documentElement.scrollWidth)
+       const limits=new Set()
+       for(const el of all('h1,h2,h3,.bar,.ctas,.service-grid,.service-card,.service-action,summary,form,.phone,.button,footer .bottom,nav,.rates-head,.rates-foot')){
+         if(!visible(el)||!el.clientWidth||el.closest('[hidden]'))continue
+         const css=w.getComputedStyle(el)
+         if(['scroll','auto'].includes(css.overflowX))continue
+         if(el.scrollWidth>el.clientWidth+2)limits.add(label(el)+' overflow '+(el.scrollWidth-el.clientWidth))
+       }
+       for(const el of all('header .bar > *,#contact input,#contact textarea,#contact select,main h1,.service-card,.service-action .button')){
+         if(!visible(el)||el.closest('[hidden]'))continue
+         const r=rect(el)
+         if(r.left< -2||r.right>viewport+2)limits.add(label(el)+' off-screen')
+       }
+       const toggle=d.querySelector('#toggle'),menu=d.querySelector('#nav')
+       if(!toggle||!menu)throw Error('Missing menu controls')
+       if(visible(toggle)){
+         if(visible(menu))limits.add('mobile menu initially visible')
+         toggle.click()
+         if(!visible(menu)||toggle.getAttribute('aria-expanded')!=='true')limits.add('menu failed to open')
+         for(const a of menu.querySelectorAll('a')){
+           const r=rect(a)
+           if(!visible(a)||r.left< -1||r.right>viewport+1)limits.add('mobile link clipped')
+         }
+         d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+         if(visible(menu)||toggle.getAttribute('aria-expanded')!=='false')limits.add('menu failed to close')
+         w.scrollTo(0,0)
+       }else{
+         if(!visible(menu))limits.add('desktop navigation unavailable')
+         const items=all('header .bar > *').filter(visible).map(rect).sort((a,b)=>a.left-b.left)
+         for(let i=1;i<items.length;i++){
+           const a=items[i-1],b=items[i]
+           if(a.right>b.left+1&&a.bottom>b.top+1&&b.bottom>a.top+1)limits.add('header collision')
+         }
+       }
+       const cards=all('.service-card').filter(visible)
+       if(cards.length===3&&cards.every(e=>Math.abs(rect(e).top-rect(cards[0]).top)<2)){
+         const ctas=cards.map(card=>card.querySelector('.service-action .button')).filter(visible)
+         if(ctas.length===3&&ctas.some(btn=>Math.abs(rect(btn).top-rect(ctas[0]).top)>2))limits.add('misaligned service CTAs')
+       }
+       if(width===375||width===1440){
+         for(const el of all('details')){
+           const original=el.open
+           el.open=true
+           if(d.documentElement.scrollWidth>viewport+1)limits.add('open detail overflow')
+           el.open=original
+         }
+       }
+       if(limits.size)report(file,width,[...limits].join(', '))
+       count++
+     }
+   }
+ }catch(e){errors.push(e.message)}
+ frame.remove()
+ render(count+' layouts checked. '+(errors.length?errors.length+' potential issues':'Pass.'))
+ details.textContent=errors.join('\n')
+ const result=errors.length?'fail-'+errors.length+'-'+errors.join('|').slice(0,1800):'pass-'+count
+ await fetch('/favicon.svg?front-axe='+encodeURIComponent(result),{cache:'no-store'})
+ if(!errors.length && params.get('stay')!=='1')location.replace('/#cases')
+})()
+</script></body></html>

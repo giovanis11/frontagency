@@ -1,3 +1,4 @@
+import { sections } from './sections.mjs'
 // Regenerate the static Greek and English pages with node build.mjs.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -22,7 +23,6 @@ for(const lang of ['el','en']){
   const offer = t('από 400€','from €400')
   const ask = t('Ζητήστε προσφορά','Get a quote')
   const work = t('Έργα','Work')
-  const pricing = t('Υπηρεσίες &amp; τιμές','Services &amp; pricing')
   const serviceLabel = t('Υπηρεσίες','Services')
   const business = t('Για επιχειρήσεις','For businesses')
   const contact = t('Επικοινωνία','Contact')
@@ -32,16 +32,16 @@ for(const lang of ['el','en']){
       scope:t('Ιδιωτικές κρουαζιέρες','Private charters'),
       goal:t('Πώς επιλέγει κάποιος κρουαζιέρα στη Ζάκυνθο από το κινητό του;', 'How do you choose a cruise in Zakynthos on your phone?'),
       story:t('Οι επισκέπτες χρειάζονται μια γρήγορη εικόνα της διαδρομής και των διαθέσιμων σκαφών πριν ρωτήσουν για κράτηση. Βάλαμε τις κρουαζιέρες και τον στόλο δίπλα δίπλα στην πλοήγηση.', 'Visitors want to see the route and the available boats before asking about dates. We placed cruises and the fleet side by side in the navigation.'),
-      design:t('Δώσαμε στην πρώτη οθόνη δύο επιλογές. Όσοι ακόμα ψάχνουν μπορούν να δουν τον στόλο. Όσοι έχουν αποφασίσει μπορούν να προχωρήσουν απευθείας στην κράτηση.', 'We gave the first screen two clear paths. Visitors still comparing boats can explore the fleet. Those with a date in mind can go straight to booking.'),
-      focus:t('Σχεδιασμός για κινητά, ροή κράτησης','Mobile design, booking flow')
+      design:t('Δώσαμε στην πρώτη οθόνη δύο επιλογές. Όσοι ακόμα ψάχνουν μπορούν να δουν τον στόλο. Όσοι έχουν αποφασίσει μπορούν να ρωτήσουν για τη διαθεσιμότητα.', 'We gave the first screen two clear paths. Visitors still comparing boats can explore the fleet. Those with a date in mind can ask about availability.'),
+      focus:t('Σχεδιασμός για κινητά, αίτημα κράτησης','Mobile design, booking enquiry')
     },
     {
       slug:'marmoris-cruises', name:'Marmoris Cruises', image:'marmoris', year:2024, domain:'marmoris-cruises.com',
       scope:t('Ενοικιάσεις σκαφών','Boat rentals'),
       goal:t('Μια πρώτη ματιά στις ακτές της Ζακύνθου.', 'A first look at the coast of Zakynthos.'),
-      story:t('Η Marmoris Cruises ήθελε να δείξει τι μπορεί να ανακαλύψει κάποιος όταν νοικιάζει σκάφος. Ξεκινήσαμε με μια φωτογραφία της ακτογραμμής που γεμίζει την οθόνη.', 'Marmoris Cruises wanted visitors to picture what they could discover with a rental boat. We opened with a full-screen photograph of the coastline.'),
-      design:t('Οργανώσαμε το περιεχόμενο γύρω από τα σκάφη και τις διαδρομές. Κρατήσαμε την άμεση επικοινωνία διαθέσιμη όσο ο επισκέπτης εξερευνά τις επιλογές του.', 'We organised the site around boats and itineraries. Direct contact stays within reach while visitors explore their options.'),
-      focus:t('Παρουσίαση διαδρομών, επικοινωνία','Cruise discovery, enquiries')
+      story:t('Πώς διαλέγει μια παρέα εκδρομή όταν δεν ξέρει ακόμη την περιοχή; Στη σελίδα της Marmoris η αφετηρία είναι η ίδια η ακτογραμμή, με μια φωτογραφία που γεμίζει την οθόνη.', 'How do visitors choose a trip on an unfamiliar coast? Marmoris opens with a full-screen photograph of the coastline.'),
+      design:t('Οι εκδρομές ξεχωρίζουν από αυτό που θα δει ο επισκέπτης. Μπορεί να συγκρίνει μια βόλτα στις σπηλιές με μια έξοδο στο ηλιοβασίλεμα και να διαβάσει κριτικές ταξιδιωτών.', 'The trips are organised around what visitors can see. They can compare a cave trip with a sunset cruise and read reviews from other travellers.'),
+      focus:t('Παρουσίαση διαδρομών και επικοινωνία','Cruise discovery and direct contact')
     },
     {
       slug:'omerta-sea-experience', name:'Omerta Sea Experience', image:'omerta', year:2023, domain:'www.omerta-sea.com',
@@ -62,13 +62,15 @@ for(const lang of ['el','en']){
     [t('Συντήρηση & υποστήριξη','Maintenance & support'),t('Μετά τη δημοσίευση αναλαμβάνουμε ενημερώσεις περιεχομένου, τεχνικές διορθώσεις και νέες λειτουργίες.', 'After launch we can update content, fix technical issues and add new features.')]
   ]
   const logo = `<a class="brand" href="./">${mark}Front</a>`
-  const quote = (i=0) => `<a class="button" data-service="${i}" href="#contact">${ask} ${arrow}</a>`
-  const photo = (p,lazy=true) => `<img ${lazy?'loading="lazy"':'fetchpriority="high"'} src="${prefix}assets/projects/${p.image}-project-main.jpg" alt="${t('Αρχική σελίδα','Homepage of')} ${p.name}">`
-  const portfolio = `<section class="work" id="cases"><div class="wrap">
-    <h2>${t('Επιλεγμένα έργα','Selected work')}<sup>(03)</sup></h2>
-    <div class="projects">${projects.map(p=>`<a href="${p.slug}.html">
-      <div class="preview">${photo(p)}</div><h3>${p.name} ${arrow}</h3><span>${p.scope} · ${p.year}</span></a>`).join('')}</div>
-  </div></section>`
+  const quote = (i=0) => `<a class="button" data-service="${i}" href="#request">${ask} ${arrow}</a>`
+  const steps = [
+    [t('Συζήτηση & ανάλυση','Discovery'),t('Μας δείχνετε πώς δουλεύει σήμερα η επιχείρησή σας. Εξετάζουμε την υπάρχουσα ιστοσελίδα και επιλέγουμε μαζί τον βασικό στόχο, όπως περισσότερα αιτήματα για προσφορά.', 'Walk us through how your business works today. We review your current site and agree on a goal, such as getting more quote requests.')],
+    [t('Σχεδιασμός','Design'),t('Οργανώνουμε τις σελίδες και σχεδιάζουμε τη διαδρομή του επισκέπτη από την πρώτη προβολή μέχρι την επικοινωνία, την αγορά ή την κράτηση.', 'We map the pages and design the path from the first visit to an enquiry, a purchase or a reservation.')],
+    [t('Ανάπτυξη & έλεγχος','Development & testing'),t('Υλοποιούμε το σχέδιο, συνδέουμε τα εργαλεία σας και ελέγχουμε τις βασικές λειτουργίες σε κινητά και υπολογιστές.', 'We build the site, connect your tools and test key tasks on phones and computers.')],
+    [t('Δημοσίευση & υποστήριξη','Launch & support'),t('Σας δείχνουμε πώς να διαχειρίζεστε τον ιστότοπο. Μετά τη δημοσίευση μπορούμε να αναλάβουμε τη συντήρηση και να αξιολογούμε μαζί τα στοιχεία επισκεψιμότητας.', 'We show you how to manage the site. Once it’s live, we can handle maintenance and review traffic data with you.')]
+  ]
+  const {portfolio,casePage,studio,launch,process:workflow,planner,faq,price,how,faqTitle,athens} =
+    sections({t,prefix,services,projects,arrow,icon,offer,quote,steps})
   const features = [
     t(['Σχεδιασμός για κινητά και υπολογιστές', 'Σελίδες υπηρεσιών και έργων', 'Βασικές ρυθμίσεις SEO', 'Φόρμες για αιτήματα προσφοράς'],
       ['Mobile and desktop layouts', 'Service pages and project galleries', 'On-page SEO setup', 'Quote request forms']),
@@ -82,8 +84,8 @@ for(const lang of ['el','en']){
   const check = icon('M5 12l5 5L20 6')
   const rates = (showMore = false) => `<section class="wrap rates" id="services">
     <div class="rates-head">
-      <h2 id="pricing">${pricing}</h2>
-      <a class="link" href="for-businesses.html#process">${t('Πώς δουλεύουμε','How we work')} ${arrow}</a>
+      <h2>${t('Οι υπηρεσίες μας','Our services')}</h2>
+      <a class="link" href="#pricing">${t('Οδηγός τιμών','Pricing guide')} ${down}</a>
     </div>
     <div class="service-grid">${features.map((items,i)=>{
       const [name,description] = services[i]
@@ -95,43 +97,58 @@ for(const lang of ['el','en']){
           <ul role="list">${items.map(item=>`<li>${check}${item}</li>`).join('')}</ul>
           <div class="service-action">
             <strong>${i?t('Κατόπιν προσφοράς','Custom quote'):offer}</strong>
-            <a class="button" href="#contact" data-service="${i}" aria-label="${actions[i]} · ${name}">${actions[i]} ${arrow}</a>
+            <a class="button" href="#request" data-service="${i}" aria-label="${actions[i]} · ${name}">${actions[i]} ${arrow}</a>
           </div>
         </div>
       </article>`
     }).join('')}</div>
     <div class="rates-foot">
-      <p>${t('Η τελική τιμή εξαρτάται από τις σελίδες, τις γλώσσες και τις λειτουργίες που θα επιλέξετε.', 'The final price depends on your choice of pages, languages and features.')}</p>
+      <p>${t('Οι λειτουργίες είναι ενδεικτικές. Η προσφορά ορίζει ποιες περιλαμβάνονται στο δικό σας έργο.', 'These are examples of available features. Your quote specifies which ones are included.')}</p>
 ${showMore?'':`<a href="for-businesses.html#additional" class="link">${t('Περισσότερες υπηρεσίες','More services')} ${arrow}</a>`}
     </div>
 ${showMore?`<div id="additional">
       <h3>${t('Επιπλέον υπηρεσίες','Additional services')}</h3>
       ${services.slice(features.length).map(([name,desc],i)=>`<details>
         <summary>${name}</summary>
-        <p>${desc}</p><a class="link" href="#contact" data-service="${i+features.length}">${ask} ${arrow}</a>
+        <p>${desc}</p><a class="link" href="#request" data-service="${i+features.length}">${ask} ${arrow}</a>
       </details>`).join('')}
     </div>`:''}
   </section>`
   const footer = `<footer id="contact"><div class="wrap">
     <div class="contact-grid"><div><h2>${t('Ας μιλήσουμε','Let’s talk')}</h2>
+    <p class="after">${t('Πείτε μας τι θέλετε να αλλάξει στην επιχείρησή σας και αν υπάρχει συγκεκριμένη προθεσμία. Στην πρώτη συζήτηση θα δούμε μαζί τις προτεραιότητες, το κόστος και τον χρόνο υλοποίησης.', 'Tell us what you want to change in your business and whether you have a deadline. In our first conversation we’ll go over priorities, costs and timing.')}</p>
     <a class="email" href="mailto:${email}">${email}</a>
     ${phones.map((n,i)=>`<a class="phone" href="tel:+30${n}"><span>${[t('Διοίκηση','Management'),t('Τεχνικό τμήμα','Technical team'),t('Πληροφορίες','Enquiries')][i]}</span>+30 ${n.slice(0,3)} ${n.slice(3,6)} ${n.slice(6)}</a>`).join('')}
     </div>
-    <form action="mailto:${email}" method="post" enctype="text/plain">
+    <form id="request" action="mailto:${email}" method="post" enctype="text/plain">
       <h3>${ask}</h3>
       <label>${t('Ονοματεπώνυμο','Your name')}<input name="name" required autocomplete="name" maxlength="100" pattern=".*\\S.*"></label>
       <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
       <label>${t('Υπηρεσία','Service')}<select name="service">${services.map(([s])=>`<option>${s}</option>`).join('')}<option>${t('Άλλο','Other')}</option></select></label>
+      <div class="chosen" hidden><label>${t('Επιλογές έργου','Project selections')}<textarea name="scope" rows="3" readonly></textarea></label><button type="button" class="reset-scope">${t('Αφαίρεση επιλογών','Remove selections')}</button></div>
+      <details class="optional"><summary>${t('Στοιχεία έργου (προαιρετικά)','Project details (optional)')}</summary>
+        <label>${t('Επιχείρηση ή υπάρχον site','Company or current website')}<input name="company" maxlength="100" autocomplete="organization"></label>
+        <label>${t('Επιθυμητή ημερομηνία παράδοσης','Target launch date')}<input name="deadline" type="date"></label>
+        <label>${t('Τηλέφωνο','Phone')}<input name="phone" type="tel" autocomplete="tel" maxlength="32"></label>
+      </details>
       <label>${t('Τι χρειάζεστε;','What do you need?')}<textarea name="brief" required rows="3" maxlength="600" placeholder="${t('Περιγράψτε το έργο σας','Tell us about your project')}"></textarea></label>
       <button class="button">${t('Σύνταξη email','Prepare email')} ${arrow}</button>
       <small>${t('Το αίτημα ανοίγει στην εφαρμογή email σας για έλεγχο και αποστολή.', 'Your request opens in your email app for you to review and send.')}</small>
-      <div hidden role="status"><p>${t('Δεν άνοιξε η εφαρμογή; Αντιγράψτε το κείμενο και στείλτε το στο','If your app didn’t open, copy this text and send it to')} ${email}.</p><textarea aria-label="${t('Προσχέδιο email','Email draft')}" rows="5" readonly></textarea></div>
+      <div hidden role="status"><p>${t('Δεν άνοιξε η εφαρμογή; Αντιγράψτε το κείμενο και στείλτε το στο','If your app didn’t open, copy this text and send it to')} ${email}.</p><textarea aria-label="${t('Προσχέδιο email','Email draft')}" rows="5" readonly></textarea><button type="button" class="copy" hidden>${t('Αντιγραφή','Copy draft')}</button></div>
     </form></div>
+    <div class="footer-links">
+      <a href="./#cases">${work}</a>
+      <a href="./#services">${serviceLabel}</a>
+      <a href="./#pricing">${price}</a>
+      <a href="for-businesses.html">${business}</a>
+      <a href="./#process">${how}</a>
+      <a href="./#faq">${faqTitle}</a>
+    </div>
     <div class="bottom">${logo}<span>© 2026 Front · ${t('Αθήνα, Ελλάδα','Athens, Greece')}</span><a class="link" href="#home">${t('Κορυφή','Back to top')} ${down}</a></div>
   </div></footer>`
   function page(file,title,description,content,project) {
     const path = file==='index.html'?'':file
-    const base = !path?'':'./'
+    const base = project?'./':''
     const url = origin+'/'+folder+path
     const image = origin+'/assets/'+(project?'projects/'+project.image+'-project-main.jpg':'front.webp')
     pages.push(url)
@@ -139,7 +156,9 @@ ${showMore?`<div id="additional">
       '@context':'https://schema.org','@type':'ProfessionalService', '@id':origin+'/#professional-service',
       name:'Front',url:origin+'/',email,telephone:phones.map(n=>'+30'+n),logo:origin+'/favicon.svg',image,
       address:{'@type':'PostalAddress',addressCountry:'GR',addressLocality:'Athens'},
-      areaServed:['GR','EU','GB','US'],serviceType:services.map(([s])=>s)
+      areaServed:['GR','EU','GB','US'],hasOfferCatalog:{'@type':'OfferCatalog',name:serviceLabel,itemListElement:services.map(([name,description])=>({
+        '@type':'Offer',itemOffered:{'@type':'Service',name,description}
+      }))}
     }
     writeFileSync(folder+file,`<!doctype html>
 <html lang="${lang}">
@@ -151,6 +170,7 @@ ${showMore?`<div id="additional">
   <link rel="canonical" href="${url}">
   <link rel="alternate" hreflang="el" href="${origin}/${path}">
   <link rel="alternate" hreflang="en" href="${origin}/en/${path}">
+  <link rel="alternate" hreflang="x-default" href="${origin}/${path}">
   <meta property="og:url" content="${url}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${title} | Front">
@@ -169,13 +189,14 @@ ${showMore?`<div id="additional">
   <header><div class="wrap bar">
     ${logo}
     <nav id="nav" aria-label="${t('Πλοήγηση','Navigation')}">
-      <a href="${base}#home">${t('Αρχική','Home')}</a>
       <a href="${base}#cases">${work}</a>
-      <a href="${base}#services">${pricing}</a>
-      <a href="for-businesses.html">${business}</a>
+      <a href="${base}#services">${serviceLabel}</a>
+      <a href="${base}#pricing">${price}</a>
+      <a href="${path?'./':''}#studio">${t('Η Front','About')}</a>
+      <a href="${base}#faq">FAQ</a>
     </nav>
     <div class="actions">
-      <a class="language" lang="${t('en','el')}" aria-label="${t('Switch to English','Μετάβαση στα ελληνικά')}" href="${t('en/','../')}${path}" hreflang="${t('en','el')}">${globe} ${t('EN','EL')}</a>
+      <a class="language" lang="${t('en','el')}" aria-label="${t('EN · Switch to English','EL · Μετάβαση στα ελληνικά')}" href="${t('en/','../')}${path}" hreflang="${t('en','el')}">${globe} ${t('EN','EL')}</a>
       <a class="button ink" href="#contact">${contact} ${arrow}</a>
       <button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="${t('Μενού','Menu')}">${icon('M2 8h20M2 16h20')}${icon('M4 4l16 16M20 4 4 20')}</button>
     </div>
@@ -187,7 +208,7 @@ ${showMore?`<div id="additional">
 `)
   }
 
-  const intro = t('Σχεδιάζουμε και αναπτύσσουμε ιστοσελίδες, e-shop και εφαρμογές για επιχειρήσεις σε όλη την Ελλάδα.', 'We design and build websites, online stores and custom applications for businesses across Greece.')
+  const intro = t('Με έδρα την Αθήνα, σχεδιάζουμε ιστοσελίδες, e-shop και εφαρμογές για επιχειρήσεις σε όλη την Ελλάδα.', 'From our studio in Athens, we build websites, online stores and custom applications for businesses across Greece.')
   const art = `<div class="art"><img src="${prefix}assets/front.webp" alt="" width="1254" height="1254" fetchpriority="high"></div>`
   page('index.html',t('Κατασκευή ιστοσελίδων από 400€','Business websites from €400'),intro,`
     <section class="wrap hero">
@@ -199,32 +220,25 @@ ${showMore?`<div id="additional">
       ${art}
     </section>
     ${portfolio}
-    ${rates()}`)
+    ${rates()}
+    ${planner}
+    ${studio}
+    ${workflow}
+    ${faq}`)
 
-  const steps = [
-    [t('Συζήτηση & ανάλυση','Discovery'),t('Μας δείχνετε πώς δουλεύει σήμερα η επιχείρησή σας. Εξετάζουμε την υπάρχουσα ιστοσελίδα και επιλέγουμε μαζί τον βασικό στόχο, όπως περισσότερα αιτήματα για προσφορά.', 'Walk us through how your business works today. We review your current site and agree on a goal, such as getting more quote requests.')],
-    [t('Σχεδιασμός','Design'),t('Οργανώνουμε τις σελίδες και σχεδιάζουμε τη διαδρομή του επισκέπτη από την πρώτη προβολή μέχρι την επικοινωνία, την αγορά ή την κράτηση.', 'We map the pages and design the path from the first visit to an enquiry, a purchase or a reservation.')],
-    [t('Ανάπτυξη & έλεγχος','Development & testing'),t('Υλοποιούμε το σχέδιο, συνδέουμε τα εργαλεία σας και ελέγχουμε τις βασικές λειτουργίες σε κινητά και υπολογιστές.', 'We build the site, connect your tools and test key tasks on phones and computers.')],
-    [t('Δημοσίευση & υποστήριξη','Launch & support'),t('Σας δείχνουμε πώς να διαχειρίζεστε τον ιστότοπο. Μετά τη δημοσίευση μπορούμε να αναλάβουμε τη συντήρηση και να αξιολογούμε μαζί τα στοιχεία επισκεψιμότητας.', 'We show you how to manage the site. Once it’s live, we can handle maintenance and review traffic data with you.')]
-  ]
   const agency=t('Η Front είναι μια ψηφιακή εταιρεία με έδρα την Αθήνα. Σχεδιάζουμε ιστοσελίδες και συνδέουμε τις κρατήσεις, τις πωλήσεις και την επικοινωνία με τους πελάτες σας σε ένα σύστημα.', 'Front is a digital agency based in Athens. We build websites and connect your bookings, sales and customer communication in one system.')
   page('for-businesses.html',business,agency,`
-    <section class="wrap hero business"><div><h1>${t('Ψηφιακές λύσεις για επιχειρήσεις','Digital services for businesses')}</h1><p>${agency}</p>${quote()}</div>${art}</section>
-    <section id="process" class="work"><div class="wrap"><h2>${t('Πώς δουλεύουμε','How we work')}</h2>
-    <ol>${steps.map(([name,text])=>`<li><h3>${name}</h3><p>${text}</p></li>`).join('')}</ol></div></section>
-    ${rates(true)}${portfolio}`)
+    <section class="wrap hero business"><div><h1>${t('Ψηφιακές λύσεις για επιχειρήσεις','Digital services for businesses')}</h1><p>${agency}</p>${quote()}</div>${athens.replace('loading="lazy"','fetchpriority="high"')}</section>
+    ${workflow}
+    ${rates(true)}
+    ${planner}
+    ${launch}
+    ${portfolio}
+    ${faq}`)
 
   projects.forEach((p,i)=>{
     const next=projects[(i+1)%projects.length]
-    page(p.slug+'.html',p.name,p.story,`
-      <article class="wrap case">
-        <a class="link" href="./#cases">${work} ${arrow}</a>
-        <h1>${p.name}</h1>
-        <div class="meta"><span>${p.year} · ${p.scope}</span><a class="link" href="https://${p.domain}/" target="_blank" rel="noopener noreferrer">${t('Δείτε το site','Visit website')} ${arrow}</a></div>
-        ${photo(p,false)}
-        <div class="story"><h2>${p.goal}</h2><div><p>${p.story}</p><p>${p.design}</p><h3>${serviceLabel}</h3><p>Web development, UX/UI · ${p.focus}</p></div></div>
-        <a class="next" href="${next.slug}.html"><span>${t('Επόμενο έργο','Next project')}</span><strong>${next.name} ${arrow}</strong></a>
-      </article>`,p)
+    page(p.slug+'.html',p.name,p.story,casePage(p,i,next),p)
   })
 }
 writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>

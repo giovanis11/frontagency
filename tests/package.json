@@ -1,0 +1,6 @@
+{
+  "name": "front-site-checks",
+  "private": true,
+  "scripts": { "test": "node front-qa.cjs" },
+  "devDependencies": { "axe-core": "4.14.1", "jsdom": "26.1.0" }
+}

@@ -8,6 +8,8 @@ colors:
   line: "#dce0ea"
   white: "#ffffff"
   field: "#21232c"
+  portfolio: "#0e1426"
+  planner: "#173dde"
 typography:
   display:
     fontFamily: "Inter, Arial, sans-serif"
@@ -22,7 +24,7 @@ typography:
     lineHeight: 1.55
 rounded:
   field: "8px"
-  preview: "14px"
+  preview: "18px"
   action: "100px"
 spacing:
   field: "12px"
@@ -68,17 +70,17 @@ Inter uses local Greek and Latin files. Keep the starting price together on the 
 
 ## Layout
 
-Center content up to 1320px. The hero splits 54% and 46%. The navigation collapses at 950px. The hero and three project previews stack at 760px.
+Center content up to 1320px. The hero splits 54% and 46%. The navigation collapses at 950px. The portfolio pairs a large preview with its project summary. Below 951px the summary moves under the preview. The hero stacks at 760px.
 
 ## Elevation & Depth
 
-The mark follows the pointer on hover-capable devices with motion enabled. Only the mobile menu casts a shadow.
+The mark follows the pointer on hover-capable devices with motion enabled. A soft shadow lifts each project screenshot above its tinted backdrop.
 
 ## Components
 
 The quote action selects the relevant service in the footer. Three illustrated cards compare websites, apps and e-commerce. Additional services expand on the business page. The form prepares a draft for the visitor to send.
 
-The glass initial in `assets/front.webp` and the three illustrations in `assets/services.webp` are original ImageGen artwork. The three JPEG screenshots in `assets/projects/` come from the original Front repository at `a2c57af`.
+The Athens illustration in `assets/athens.webp` is original ImageGen artwork. WebP previews are scaled copies of the supplied JPEGs. The glass initial in `assets/front.webp` and the three illustrations in `assets/services.webp` are original ImageGen artwork. The three JPEG screenshots in `assets/projects/` come from the original Front repository at `a2c57af`.
 
 ## Do's and Don'ts
 
