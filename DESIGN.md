@@ -76,9 +76,9 @@ The mark follows the pointer on hover-capable devices with motion enabled. Only 
 
 ## Components
 
-The quote action selects the relevant service in the footer. Expandable rows show pricing. The form prepares a draft for the visitor to send.
+The quote action selects the relevant service in the footer. Three illustrated cards compare websites, apps and e-commerce. Additional services expand on the business page. The form prepares a draft for the visitor to send.
 
-The glass initial in `assets/front.webp` is original ImageGen artwork. The three JPEG screenshots in `assets/projects/` come from the original Front repository at `a2c57af`.
+The glass initial in `assets/front.webp` and the three illustrations in `assets/services.webp` are original ImageGen artwork. The three JPEG screenshots in `assets/projects/` come from the original Front repository at `a2c57af`.
 
 ## Do's and Don'ts
 

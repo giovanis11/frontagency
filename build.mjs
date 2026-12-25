@@ -53,10 +53,10 @@ for(const lang of ['el','en']){
     }
   ]
   const services = [
-    [t('Εταιρικές ιστοσελίδες','Business websites'),t('Παρουσιάζουμε την επιχείρησή σας, τις υπηρεσίες και τη δουλειά σας σε μια ιστοσελίδα που διαβάζεται εύκολα από κάθε συσκευή.', 'Show people what you do, share your work and make it easy to get in touch on any device.')],
-    ['E-shop',t('Οργανώνουμε τον κατάλογο προϊόντων, τα φίλτρα, το καλάθι και τα βήματα μέχρι την πληρωμή.', 'We organise your catalogue, product filters, basket and checkout so customers can find and buy the right product.')],
-    [t('Συστήματα κρατήσεων','Booking systems'),t('Συνδέουμε την επιλογή υπηρεσίας και ημερομηνίας με το ημερολόγιό σας και την επιβεβαίωση της κράτησης.', 'Connect service selection and available dates to your calendar and booking confirmations.')],
-    [t('Εφαρμογές κατά παραγγελία','Custom applications'),t('Σχεδιάζουμε εργαλεία για την ομάδα και τους πελάτες σας, όπως πίνακες διαχείρισης και πύλες συνεργατών.', 'We build tools tailored to your team and clients, including dashboards and partner portals.')],
+    [t('Σχεδιασμός & ανάπτυξη ιστοσελίδων','Website design & development'),t('Σχεδιάζουμε το site σας γύρω από τη δουλειά σας. Ο επισκέπτης βλέπει τι προσφέρετε, βρίσκει σχετικά έργα και ζητά προσφορά.', 'We build a site around your work so visitors can understand your services, browse relevant projects and ask for a quote.')],
+    [t('Εφαρμογές, SaaS & CRM','Apps, SaaS & CRM'),t('Αναπτύσσουμε εφαρμογές για την ομάδα ή τους πελάτες σας, από ένα CRM που οργανώνει τις πωλήσεις σας μέχρι μια συνδρομητική πλατφόρμα.', 'We build applications for your team or customers, from a CRM that tracks sales to a subscription platform.')],
+    [t('Ηλεκτρονικό εμπόριο','E-commerce'),t('Φτιάχνουμε e-shop όπου οι πελάτες βρίσκουν εύκολα το σωστό προϊόν και η ομάδα σας παρακολουθεί κάθε παραγγελία μέχρι την παράδοση.', 'We build online stores where shoppers can find the right product and your team can track orders through delivery.')],
+    [t('Συστήματα κρατήσεων','Booking systems'),t('Δεχτείτε κρατήσεις για ραντεβού ή εκδρομές, ακόμη και όταν η επιχείρησή σας είναι κλειστή.', 'Let guests book appointments or tours even when your business is closed.')],
     [t('CRM, αυτοματισμοί & AI','CRM, automation & AI'),t('Συνδέουμε τις φόρμες με το CRM σας. Οργανώνουμε υπενθυμίσεις, αυτόματες απαντήσεις και ταξινόμηση αιτημάτων με AI.', 'Connect forms to your CRM, schedule reminders, automate replies and use AI to sort incoming requests.')],
     [t('Στρατηγική & ανάλυση δεδομένων','Strategy & analytics'),t('Εξετάζουμε πώς βρίσκουν οι πελάτες την ιστοσελίδα σας και πού εγκαταλείπουν μια αγορά ή μια κράτηση.', 'We look at how people find your site and where they leave a purchase or booking unfinished.')],
     [t('Συντήρηση & υποστήριξη','Maintenance & support'),t('Μετά τη δημοσίευση αναλαμβάνουμε ενημερώσεις περιεχομένου, τεχνικές διορθώσεις και νέες λειτουργίες.', 'After launch we can update content, fix technical issues and add new features.')]
@@ -69,14 +69,48 @@ for(const lang of ['el','en']){
     <div class="projects">${projects.map(p=>`<a href="${p.slug}.html">
       <div class="preview">${photo(p)}</div><h3>${p.name} ${arrow}</h3><span>${p.scope} · ${p.year}</span></a>`).join('')}</div>
   </div></section>`
-  const rates = `<section class="wrap rates" id="services">
-    <div><h2 id="pricing">${pricing}</h2>
-    <p>${t('Η κατασκευή ιστοσελίδας ξεκινά από 400€. Η τελική προσφορά εξαρτάται από τον αριθμό σελίδων, τις γλώσσες και τις λειτουργίες που χρειάζεστε.', 'Business websites start at €400. The final quote depends on page count, languages and the features you need.')}</p>
-    <a class="link" href="for-businesses.html#process">${t('Πώς δουλεύουμε','How we work')} ${arrow}</a></div>
-    <div>${services.map(([name,desc],i)=>`<details ${!i?'open':''}>
-      <summary>${name}<small>${i?t('Με προσφορά','On request'):offer}</small></summary>
-      <p>${desc}</p><a class="link" href="#contact" data-service="${i}">${ask} ${arrow}</a>
-    </details>`).join('')}</div>
+  const features = [
+    t(['Σχεδιασμός για κινητά και υπολογιστές', 'Σελίδες υπηρεσιών και έργων', 'Βασικές ρυθμίσεις SEO', 'Φόρμες για αιτήματα προσφοράς'],
+      ['Mobile and desktop layouts', 'Service pages and project galleries', 'On-page SEO setup', 'Quote request forms']),
+    t(['Λογαριασμοί και ρόλοι χρηστών', 'Διαχείριση πελατών και πωλήσεων', 'Συνδρομές και πληρωμές', 'Αυτοματισμοί και αναφορές'],
+      ['User accounts and roles', 'Customer and sales management', 'Subscriptions and payments', 'Automation and reporting']),
+    t(['Φίλτρα και παραλλαγές προϊόντων', 'Καλάθι και ηλεκτρονικές πληρωμές', 'Παραγγελίες και απόθεμα', 'Ενημερώσεις για την αποστολή'],
+      ['Product filters and variants', 'Basket and online payments', 'Orders and inventory', 'Shipping updates'])
+  ]
+  const actions = t(['Ζητήστε προσφορά','Συζητήστε την ιδέα σας','Ξεκινήστε το e-shop σας'],
+    ['Get a quote','Discuss your idea','Start your online store'])
+  const check = icon('M5 12l5 5L20 6')
+  const rates = (showMore = false) => `<section class="wrap rates" id="services">
+    <div class="rates-head">
+      <h2 id="pricing">${pricing}</h2>
+      <a class="link" href="for-businesses.html#process">${t('Πώς δουλεύουμε','How we work')} ${arrow}</a>
+    </div>
+    <div class="service-grid">${features.map((items,i)=>{
+      const [name,description] = services[i]
+      return `<article class="service-card">
+        <div class="service-art" aria-hidden="true"></div>
+        <div class="service-copy">
+          <h3>${name}</h3>
+          <p>${description}</p>
+          <ul role="list">${items.map(item=>`<li>${check}${item}</li>`).join('')}</ul>
+          <div class="service-action">
+            <strong>${i?t('Κατόπιν προσφοράς','Custom quote'):offer}</strong>
+            <a class="button" href="#contact" data-service="${i}" aria-label="${actions[i]} · ${name}">${actions[i]} ${arrow}</a>
+          </div>
+        </div>
+      </article>`
+    }).join('')}</div>
+    <div class="rates-foot">
+      <p>${t('Η τελική τιμή εξαρτάται από τις σελίδες, τις γλώσσες και τις λειτουργίες που θα επιλέξετε.', 'The final price depends on your choice of pages, languages and features.')}</p>
+${showMore?'':`<a href="for-businesses.html#additional" class="link">${t('Περισσότερες υπηρεσίες','More services')} ${arrow}</a>`}
+    </div>
+${showMore?`<div id="additional">
+      <h3>${t('Επιπλέον υπηρεσίες','Additional services')}</h3>
+      ${services.slice(features.length).map(([name,desc],i)=>`<details>
+        <summary>${name}</summary>
+        <p>${desc}</p><a class="link" href="#contact" data-service="${i+features.length}">${ask} ${arrow}</a>
+      </details>`).join('')}
+    </div>`:''}
   </section>`
   const footer = `<footer id="contact"><div class="wrap">
     <div class="contact-grid"><div><h2>${t('Ας μιλήσουμε','Let’s talk')}</h2>
@@ -165,7 +199,7 @@ for(const lang of ['el','en']){
       ${art}
     </section>
     ${portfolio}
-    ${rates}`)
+    ${rates()}`)
 
   const steps = [
     [t('Συζήτηση & ανάλυση','Discovery'),t('Μας δείχνετε πώς δουλεύει σήμερα η επιχείρησή σας. Εξετάζουμε την υπάρχουσα ιστοσελίδα και επιλέγουμε μαζί τον βασικό στόχο, όπως περισσότερα αιτήματα για προσφορά.', 'Walk us through how your business works today. We review your current site and agree on a goal, such as getting more quote requests.')],
@@ -178,7 +212,7 @@ for(const lang of ['el','en']){
     <section class="wrap hero business"><div><h1>${t('Ψηφιακές λύσεις για επιχειρήσεις','Digital services for businesses')}</h1><p>${agency}</p>${quote()}</div>${art}</section>
     <section id="process" class="work"><div class="wrap"><h2>${t('Πώς δουλεύουμε','How we work')}</h2>
     <ol>${steps.map(([name,text])=>`<li><h3>${name}</h3><p>${text}</p></li>`).join('')}</ol></div></section>
-    ${rates}${portfolio}`)
+    ${rates(true)}${portfolio}`)
 
   projects.forEach((p,i)=>{
     const next=projects[(i+1)%projects.length]
