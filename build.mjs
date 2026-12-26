@@ -52,6 +52,14 @@ for(const lang of ['el','en']){
       story:t('Για την Omerta, η πρώτη σελίδα έπρεπε να απαντά σε δύο βασικές ερωτήσεις. Από πού ξεκινά η εκδρομή και σε ποιους απευθύνεται;', 'The Omerta homepage needed to answer two questions at a glance. Where does a trip start and who is it for?'),
       design:t('Συγκεντρώσαμε την αφετηρία, τον τύπο υπηρεσίας και το κοινό σε μια σύντομη ενότητα πάνω στη φωτογραφία. Δίπλα στην περιγραφή τοποθετήσαμε το αίτημα διαθεσιμότητας.', 'We grouped the departure point, charter type and audience into a short summary over the photograph. Guests can request availability directly from the introduction.'),
       focus:t('Οπτική ταυτότητα, αίτημα διαθεσιμότητας','Visual direction, availability requests')
+    },
+    {
+      slug:'giovanis-tyres', name:t('Ελαστικά Γιοβάνης','Giovanis Tyres'), image:'giovanis', video:true,
+      scope:t('Βουλκανιζατέρ · Αναζήτηση ελαστικών','Tyre service · Product search'),
+      goal:t('Το σωστό ελαστικό σε τρεις επιλογές.', 'Three selections to find the right tyre.'),
+      story:t('Οι οδηγοί που γνωρίζουν τις διαστάσεις των ελαστικών τους μπορούν να ξεκινήσουν την αναζήτηση απευθείας από την αρχική σελίδα.', 'Drivers who know their tyre size can start searching directly from the homepage.'),
+      design:t('Τοποθετήσαμε τα πεδία με τη σειρά που εμφανίζονται στο πλαϊνό του ελαστικού. Για παράδειγμα, το 225/45 R17 αντιστοιχεί στις επιλογές 225, 45 και 17.', 'The fields follow the markings on the tyre sidewall. For example, a driver with 225/45 R17 tyres selects 225, 45 and 17.'),
+      focus:t('Σχεδιασμός αρχικής σελίδας, φίλτρα προϊόντων','Homepage design, product filters')
     }
   ]
   const services = [

@@ -24,10 +24,18 @@ export function sections({t, prefix, services, projects, arrow, icon, offer, quo
       lead:t('Από μια ημερήσια εκδρομή μέχρι μια ιδιωτική διαδρομή, οι επισκέπτες βρίσκουν το σκάφος που τους ταιριάζει και ρωτούν για τη διαθεσιμότητα.', 'From a day trip to a custom charter, visitors can find a boat that suits their plans and ask about availability.'),
       route:t(['Τύπος ναύλωσης','Προτίμηση σκάφους','Ερώτηση διαθεσιμότητας'],['Choose a charter','Select a boat','Check availability']),
       point:t('Η φόρμα επιτρέπει στον επισκέπτη να δηλώσει προτίμηση σκάφους. Η ομάδα γνωρίζει από την πρώτη επαφή για ποιο σκάφος ενδιαφέρεται.', 'The enquiry includes a preferred boat, giving the team a useful detail to work with from the first message.')
+    },
+    {
+      route:t(['Πλάτος ελαστικού','Σχέση ύψους προς πλάτος','Διάμετρος ζάντας'],['Tyre width','Aspect ratio','Rim diameter']),
+      point:t('Το κόκκινο κουμπί αναζήτησης ξεχωρίζει στο σκούρο φόντο, ενώ το τηλέφωνο εξυπηρέτησης βρίσκεται στην κορυφή για όσους χρειάζονται βοήθεια.', 'The red search button stands out against the dark background. A service number at the top offers help with sizing.')
     }
   ]
   const expand = icon('M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6')
-  const screen = (p,large=false) => `<a class="screen" data-zoom href="${prefix}assets/projects/${p.image}-project-main.jpg" aria-label="${p.domain.replace('www.','')} · ${t('Μεγέθυνση','Enlarge')} · ${p.name}">
+  const screen = (p,large=false) => p.video
+    ? `<video class="project-film" width="1200" height="650" muted loop playsinline controls preload="none"
+        aria-label="${t('Προεπισκόπηση αρχικής σελίδας','Homepage preview')} · ${p.name}"
+        poster="${prefix}assets/projects/${p.image}-project-main.jpg" src="${prefix}assets/projects/${p.image}.mp4"></video>`
+    : `<a class="screen" data-zoom href="${prefix}assets/projects/${p.image}-project-main.jpg" aria-label="${p.domain.replace('www.','')} · ${t('Μεγέθυνση','Enlarge')} · ${p.name}">
     <img src="${prefix}assets/projects/${p.image}.webp" width="1320" height="716" ${large?'fetchpriority="high"':'loading="lazy"'} alt="${t('Αρχική σελίδα','Homepage of')} ${p.name}">
     <span class="expand">${expand}</span>
   </a>`
@@ -38,17 +46,21 @@ export function sections({t, prefix, services, projects, arrow, icon, offer, quo
       <div class="project-grid">
         ${projects.map((p,i)=>`<article class="feature" id="work-${p.image}">
           <div class="browser-bar">
-            <a class="address" href="https://${p.domain}/" target="_blank" rel="noopener noreferrer" aria-label="${seeSite} · ${p.domain}">
+            ${p.domain ? `<a class="address" href="https://${p.domain}/" target="_blank" rel="noopener noreferrer" aria-label="${seeSite} · ${p.domain}">
               ${icon('M4 4h16v10H4zM4 17.5h16M4 21h10')}
               <span>${icon('M6 10h12v10H6zM8 10V7a4 4 0 0 1 8 0v3')}${p.domain.replace('www.','')}</span>
               ${arrow}
-            </a>
+            </a>` : `<a class="address" href="${p.slug}.html">
+              ${icon('M4 4h16v10H4zM4 17.5h16M4 21h10')}
+              <span>${t('Προεπισκόπηση έργου','Project preview')}</span>
+              ${arrow}
+            </a>`}
           </div>
           ${screen(p)}
           <div class="feature-links">
             <h3><a href="${p.slug}.html" aria-label="${study} · ${p.name}">${p.name} ${icon('M4 12h16m-7-7 7 7-7 7')}</a></h3>
-            <a class="live" href="https://${p.domain}/" target="_blank" rel="noopener noreferrer" aria-label="${seeSite} · ${p.name}">Live ${arrow}</a>
-            <p>${p.scope} · ${story[i].city} · ${p.year}</p>
+${p.domain ? `            <a class="live" href="https://${p.domain}/" target="_blank" rel="noopener noreferrer" aria-label="${seeSite} · ${p.name}">Live ${arrow}</a>` : ''}
+            <p>${[p.scope, story[i].city, p.year].filter(Boolean).join(' · ')}</p>
           </div>
         </article>`).join('')}
       </div>
@@ -60,7 +72,7 @@ export function sections({t, prefix, services, projects, arrow, icon, offer, quo
     return `<article class="wrap case">
       <a class="link" href="./#work-${p.image}">${t('Όλα τα έργα','All work')} ${arrow}</a>
       <h1>${p.name}</h1>
-      <div class="meta"><span>${info.city} · ${p.year} · ${p.scope}</span>${live(p)}</div>
+      <div class="meta"><span>${[info.city, p.year, p.scope].filter(Boolean).join(' · ')}</span>${p.domain ? live(p) : ''}</div>
       ${screen(p,true)}
       <div class="story"><div><h2>${p.goal}</h2><p class="focus">${p.focus}</p></div>
         <div><h3>${t('Η ανάγκη','The brief')}</h3><p>${p.story}</p>

@@ -62,7 +62,7 @@ for(const {url,file,d} of pages.values()){
     for(const b of all('button'))assert(b.textContent.trim()||b.getAttribute('aria-label')||b.getAttribute('aria-labelledby')||b.title,'Unlabelled button '+b.outerHTML)
     if(slug==='index.html'){
       assert(/400\s*€|€\s*400/.test(d.body.textContent),'Missing website starting price')
-      for(const name of ['zante-blue-cruises','marmoris-cruises','omerta-sea-experience']){
+      for(const name of ['zante-blue-cruises','marmoris-cruises','omerta-sea-experience','giovanis-tyres']){
         const links=all('a[href]').map(el=>toFile(new URL(el.href)))
         assert(links.includes((en?'en/':'')+name+'.html'),'Missing project '+name)
       }
@@ -108,7 +108,10 @@ for(const {url,file,w,d,errors} of pages.values()){
   if(/(?:^|\/)index\.html$/.test(file))check(file+' gallery',()=>{
     const gallery=d.querySelector('.showcase')
     const items=[...gallery.querySelectorAll('.feature')]
-    assert.equal(items.length,3)
+    assert.equal(items.length,4)
+    const film=items.at(-1).querySelector('video')
+    assert(film.controls && film.loop && film.defaultMuted && film.preload==='none')
+    assert(film.src.endsWith('/assets/projects/giovanis.mp4'))
     for(const item of items){
       assert.equal(item.hidden,false,'Hidden project '+item.id)
       assert(item.querySelector('.feature-links a[href$=".html"]'),'Missing case study')

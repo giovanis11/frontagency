@@ -887,3 +887,6 @@ main > .faq::before {mask-image:radial-gradient(ellipse 52% 48% at left,black,tr
   .feature-links {padding-inline:12px}
   .feature h3 svg {display:none}
 }
+
+.project-film {display:block;width:100%;height:auto;background:#111}
+.case .project-film {border-radius:12px}

@@ -187,3 +187,26 @@ if (tide && window.CanvasRenderingContext2D) {
       ribbon.style.setProperty('--spin',window.scrollY*.19+'deg')
   },{passive:true})
 }
+
+// Keep the poster until the preview is on screen. Respect manual pauses.
+const film = document.querySelector('.project-film')
+if (film && 'IntersectionObserver' in window) {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let visible = false
+  let pausedByUser = false
+  const canPlay = () => visible && !document.hidden
+  function syncFilm() {
+    if (!canPlay()) film.pause()
+    else if (!pausedByUser && !motion.matches && !navigator.connection?.saveData) {
+      film.play().catch(() => {}) // Native controls remain available if autoplay is blocked.
+    }
+  }
+  film.addEventListener('pause', () => { if (canPlay()) pausedByUser = true })
+  film.addEventListener('play', () => { pausedByUser = false })
+  document.addEventListener('visibilitychange', syncFilm)
+  motion.addEventListener('change', () => motion.matches ? film.pause() : syncFilm())
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.25
+    syncFilm()
+  }, {threshold: 0.25}).observe(film)
+}
