@@ -110,7 +110,7 @@ for(const {url,file,w,d,errors} of pages.values()){
     const items=[...gallery.querySelectorAll('.feature')]
     assert.equal(items.length,4)
     const film=items.at(-1).querySelector('video')
-    assert(film.controls && film.loop && film.defaultMuted && film.preload==='none')
+    assert(!film.controls && film.loop && film.defaultMuted && film.preload==='none')
     assert(film.src.endsWith('/assets/projects/giovanis.mp4'))
     for(const item of items){
       assert.equal(item.hidden,false,'Hidden project '+item.id)

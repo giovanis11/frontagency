@@ -198,7 +198,7 @@ if (film && 'IntersectionObserver' in window) {
   function syncFilm() {
     if (!canPlay()) film.pause()
     else if (!pausedByUser && !motion.matches && !navigator.connection?.saveData) {
-      film.play().catch(() => {}) // Native controls remain available if autoplay is blocked.
+      film.play().catch(() => {}) // Keep the poster if autoplay is blocked.
     }
   }
   film.addEventListener('pause', () => { if (canPlay()) pausedByUser = true })

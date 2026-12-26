@@ -32,7 +32,7 @@ export function sections({t, prefix, services, projects, arrow, icon, offer, quo
   ]
   const expand = icon('M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6')
   const screen = (p,large=false) => p.video
-    ? `<video class="project-film" width="1200" height="650" muted loop playsinline controls preload="none"
+    ? `<video class="project-film" width="1200" height="650" muted loop playsinline disablepictureinpicture preload="none"
         aria-label="${t('Προεπισκόπηση αρχικής σελίδας','Homepage preview')} · ${p.name}"
         poster="${prefix}assets/projects/${p.image}-project-main.jpg" src="${prefix}assets/projects/${p.image}.mp4"></video>`
     : `<a class="screen" data-zoom href="${prefix}assets/projects/${p.image}-project-main.jpg" aria-label="${p.domain.replace('www.','')} · ${t('Μεγέθυνση','Enlarge')} · ${p.name}">
