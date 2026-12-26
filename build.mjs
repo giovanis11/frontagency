@@ -54,7 +54,7 @@ for(const lang of ['el','en']){
       focus:t('Οπτική ταυτότητα, αίτημα διαθεσιμότητας','Visual direction, availability requests')
     },
     {
-      slug:'giovanis-tyres', name:t('Ελαστικά Γιοβάνης','Giovanis Tyres'), image:'giovanis', video:true,
+      slug:'giovanis-tyres', name:'Voulkanizater Γιοβανης', image:'giovanis', video:true,
       scope:t('Βουλκανιζατέρ · Αναζήτηση ελαστικών','Tyre service · Product search'),
       goal:t('Το σωστό ελαστικό σε τρεις επιλογές.', 'Three selections to find the right tyre.'),
       story:t('Οι οδηγοί που γνωρίζουν τις διαστάσεις των ελαστικών τους μπορούν να ξεκινήσουν την αναζήτηση απευθείας από την αρχική σελίδα.', 'Drivers who know their tyre size can start searching directly from the homepage.'),
